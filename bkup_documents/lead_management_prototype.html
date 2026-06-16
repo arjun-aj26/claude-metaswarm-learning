@@ -1,0 +1,844 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nav-bg:#0d1117;--nav-text:#c9d1d9;--nav-active:#fff;
+  --sidebar-bg:#f6f8fa;--sidebar-border:#d0d7de;
+  --card-bg:#ffffff;--card-border:#d0d7de;
+  --text-primary:#1f2328;--text-secondary:#656d76;--text-muted:#848d97;
+  --blue:#0969da;--blue-light:#ddf4ff;--blue-text:#0550ae;
+  --green:#1a7f37;--green-light:#dafbe1;--green-text:#116329;
+  --amber:#9a6700;--amber-light:#fff8c5;--amber-text:#7d4e00;
+  --red:#d1242f;--red-light:#ffebe9;--red-text:#a40e26;
+  --purple:#8250df;--purple-light:#fbefff;--purple-text:#6639ba;
+  --orange:#bc4c00;--orange-light:#fff1e5;
+  --border-r:6px;--shadow:0 1px 3px rgba(0,0,0,0.12);
+  --header-h:52px
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;color:var(--text-primary);background:#f6f8fa;min-height:100vh}
+
+.app-shell{display:grid;grid-template-rows:var(--header-h) 1fr;min-height:700px;background:#f6f8fa}
+
+.top-nav{background:var(--nav-bg);display:flex;align-items:center;gap:0;padding:0 16px;height:var(--header-h);border-bottom:1px solid #30363d}
+.nav-logo{color:#fff;font-weight:600;font-size:15px;padding:0 8px 0 0;margin-right:12px;border-right:1px solid #30363d}
+.nav-logo span{color:#388bfd}
+.nav-tabs{display:flex;align-items:stretch;height:100%}
+.nav-tab{color:var(--nav-text);font-size:13px;padding:0 14px;border:none;background:none;cursor:pointer;display:flex;align-items:center;gap:6px;border-bottom:2px solid transparent;transition:.15s}
+.nav-tab:hover{color:var(--nav-active)}
+.nav-tab.active{color:var(--nav-active);border-bottom-color:#388bfd}
+.nav-tab i{font-size:15px}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.nav-search{background:#21262d;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;padding:5px 10px;font-size:12px;width:180px;outline:none}
+.nav-search::placeholder{color:#6e7681}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#388bfd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;cursor:pointer}
+
+.main-layout{display:grid;grid-template-columns:220px 1fr;height:calc(100vh - var(--header-h));min-height:648px}
+
+.sidebar{background:#fff;border-right:1px solid var(--sidebar-border);padding:16px 0;overflow-y:auto}
+.sidebar-section{margin-bottom:6px}
+.sidebar-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;padding:6px 16px;margin-bottom:2px}
+.sidebar-item{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;font-size:13px;color:var(--text-secondary);border:none;background:none;width:100%;text-align:left;transition:.1s}
+.sidebar-item:hover{background:#f6f8fa;color:var(--text-primary)}
+.sidebar-item.active{background:#ddf4ff;color:var(--blue-text);font-weight:500}
+.sidebar-item i{font-size:16px}
+.sidebar-badge{margin-left:auto;background:#e6edf3;color:var(--text-secondary);border-radius:10px;padding:1px 7px;font-size:11px}
+.sidebar-badge.hot{background:var(--red-light);color:var(--red)}
+.sidebar-divider{border:none;border-top:1px solid var(--sidebar-border);margin:8px 0}
+
+.content{display:flex;flex-direction:column;overflow:hidden}
+
+.page{display:none}
+.page.active{display:flex;flex-direction:column;height:100%}
+
+.page-header{background:#fff;border-bottom:1px solid var(--card-border);padding:14px 20px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.page-title{font-size:16px;font-weight:600;color:var(--text-primary)}
+.page-subtitle{font-size:12px;color:var(--text-secondary);margin-top:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--border-r);font-size:13px;font-weight:500;cursor:pointer;border:1px solid;transition:.15s;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:#0860ca}
+.btn-secondary{background:#fff;color:var(--text-primary);border-color:var(--card-border)}
+.btn-secondary:hover{background:#f6f8fa;border-color:#9198a1}
+.btn-danger{background:var(--red-light);color:var(--red);border-color:#ffb8b0}
+.btn-danger:hover{background:#ffcbc8}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-icon{padding:6px;width:32px;height:32px;justify-content:center}
+.ml-auto{margin-left:auto}
+
+.toolbar{background:#fff;border-bottom:1px solid var(--card-border);padding:10px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.search-box{display:flex;align-items:center;gap:6px;background:#f6f8fa;border:1px solid var(--card-border);border-radius:6px;padding:5px 10px;flex:1;max-width:300px}
+.search-box i{color:var(--text-muted);font-size:15px}
+.search-box input{border:none;background:none;outline:none;font-size:13px;color:var(--text-primary);width:100%}
+.filter-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--card-border);background:#fff;color:var(--text-secondary);transition:.1s}
+.filter-chip:hover{border-color:#9198a1;color:var(--text-primary)}
+.filter-chip.on{background:var(--blue-light);color:var(--blue-text);border-color:#79c0ff}
+.view-toggle{display:flex;border:1px solid var(--card-border);border-radius:6px;overflow:hidden}
+.view-btn{padding:5px 10px;border:none;background:#fff;cursor:pointer;font-size:13px;color:var(--text-secondary);transition:.1s;display:flex;align-items:center;gap:4px}
+.view-btn.active{background:#f0f6ff;color:var(--blue-text)}
+.view-btn+.view-btn{border-left:1px solid var(--card-border)}
+
+.list-wrap{flex:1;overflow-y:auto;padding:16px 20px}
+
+.lead-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--card-border);border-radius:var(--border-r);overflow:hidden;table-layout:fixed}
+.lead-table th{background:#f6f8fa;padding:9px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--text-secondary);border-bottom:1px solid var(--card-border);cursor:pointer;user-select:none;white-space:nowrap}
+.lead-table th:hover{background:#eaecef}
+.lead-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead-table tr:last-child td{border-bottom:none}
+.lead-table tr:hover td{background:#f6f8fa;cursor:pointer}
+.lead-table tr.selected td{background:#ddf4ff}
+
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500;white-space:nowrap}
+.badge-new{background:#ddf4ff;color:#0550ae}
+.badge-working{background:var(--amber-light);color:var(--amber-text)}
+.badge-qualified{background:var(--green-light);color:var(--green-text)}
+.badge-nurturing{background:var(--purple-light);color:var(--purple-text)}
+.badge-unqualified{background:#f6f8fa;color:var(--text-secondary)}
+.badge-converted{background:var(--green-light);color:var(--green-text)}
+.badge-junk{background:var(--red-light);color:var(--red-text)}
+.badge-hot{background:var(--red-light);color:var(--red-text)}
+.badge-warm{background:var(--amber-light);color:var(--amber-text)}
+.badge-cold{background:#f6f8fa;color:var(--text-secondary)}
+.badge-high{background:var(--red-light);color:var(--red-text)}
+.badge-medium{background:var(--amber-light);color:var(--amber-text)}
+.badge-low{background:#f6f8fa;color:var(--text-secondary)}
+
+.score-bar{display:flex;align-items:center;gap:6px}
+.score-track{flex:1;height:5px;background:#e6edf3;border-radius:3px;overflow:hidden}
+.score-fill{height:100%;border-radius:3px;transition:.3s}
+.score-num{font-size:12px;font-weight:600;min-width:22px;text-align:right}
+
+.avatar-sm{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0}
+
+.checkbox-cell{width:36px}
+.checkbox{width:14px;height:14px;cursor:pointer;accent-color:var(--blue)}
+
+.sort-icon{opacity:.4;font-size:11px}
+
+.pagination{display:flex;align-items:center;gap:6px;padding:12px 20px;background:#fff;border-top:1px solid var(--card-border);flex-shrink:0}
+.pag-info{font-size:12px;color:var(--text-secondary);margin-right:auto}
+.pag-btn{width:28px;height:28px;border-radius:4px;border:1px solid var(--card-border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-secondary)}
+.pag-btn:hover{background:#f6f8fa}
+.pag-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pag-btn:disabled{opacity:.4;cursor:default}
+
+.overlay{display:none;position:absolute;inset:0;z-index:200}
+.overlay.open{display:flex;align-items:flex-start;justify-content:flex-end}
+.overlay-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+
+.drawer{position:relative;z-index:201;width:640px;background:#fff;height:100%;overflow-y:auto;border-left:1px solid var(--card-border);display:flex;flex-direction:column;animation:slideIn .2s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+
+.drawer-header{padding:16px 20px;border-bottom:1px solid var(--card-border);display:flex;align-items:center;gap:10px;flex-shrink:0;position:sticky;top:0;background:#fff;z-index:1}
+.drawer-title{font-size:15px;font-weight:600}
+.drawer-body{padding:20px;flex:1}
+.drawer-footer{padding:14px 20px;border-top:1px solid var(--card-border);display:flex;gap:8px;align-items:center;flex-shrink:0;position:sticky;bottom:0;background:#fff}
+
+.field-group{margin-bottom:18px}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;display:block}
+.field-required{color:var(--red)}
+.field-input{width:100%;padding:7px 10px;border:1px solid var(--card-border);border-radius:6px;font-size:13px;color:var(--text-primary);outline:none;background:#fff;transition:.15s}
+.field-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(9,105,218,.12)}
+.field-select{width:100%;padding:7px 10px;border:1px solid var(--card-border);border-radius:6px;font-size:13px;color:var(--text-primary);outline:none;background:#fff;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23656d76' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.field-select:focus{border-color:var(--blue)}
+.field-hint{font-size:11px;color:var(--text-muted);margin-top:3px}
+.field-error{font-size:11px;color:var(--red);margin-top:3px;display:none}
+.field-error.show{display:block}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.section-divider{border:none;border-top:1px solid var(--card-border);margin:20px 0}
+.section-title{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.section-title i{font-size:16px;color:var(--text-muted)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.toggle-label{font-size:13px;color:var(--text-primary)}
+.toggle-hint{font-size:11px;color:var(--text-muted)}
+.toggle{width:36px;height:20px;border-radius:10px;background:#d0d7de;border:none;cursor:pointer;position:relative;transition:.2s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{transform:translateX(16px)}
+
+.detail-hero{background:linear-gradient(135deg,#f0f6ff 0%,#fff 100%);border:1px solid var(--card-border);border-radius:8px;padding:20px;margin-bottom:20px}
+.detail-name{font-size:20px;font-weight:600;margin-bottom:4px}
+.detail-meta{font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.detail-meta-item{display:flex;align-items:center;gap:4px}
+.detail-tabs{display:flex;border-bottom:1px solid var(--card-border);margin-bottom:20px;gap:0}
+.detail-tab{padding:9px 16px;font-size:13px;border:none;background:none;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;transition:.1s;font-weight:500}
+.detail-tab:hover{color:var(--text-primary)}
+.detail-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.detail-panel{display:none}
+.detail-panel.active{display:block}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.info-card{background:#f6f8fa;border-radius:6px;padding:12px}
+.info-card-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.info-card-value{font-size:13px;color:var(--text-primary);font-weight:500}
+.info-card-subvalue{font-size:11px;color:var(--text-secondary);margin-top:2px}
+
+.score-hero{display:flex;align-items:center;gap:20px;background:var(--blue-light);border-radius:8px;padding:16px;margin-bottom:16px}
+.score-circle{width:64px;height:64px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-direction:column;flex-shrink:0}
+.score-circle-num{font-size:20px;font-weight:700;color:#fff;line-height:1}
+.score-circle-label{font-size:9px;color:#bee3ff;margin-top:1px}
+.score-signal{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.score-signal-label{font-size:12px;color:var(--text-secondary);min-width:140px}
+
+.timeline-item{display:flex;gap:12px;margin-bottom:16px}
+.tl-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.tl-body{flex:1;background:#f6f8fa;border-radius:6px;padding:10px 12px}
+.tl-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tl-title{font-size:13px;font-weight:500}
+.tl-time{font-size:11px;color:var(--text-muted);margin-left:auto}
+.tl-desc{font-size:12px;color:var(--text-secondary)}
+
+.convert-steps{display:flex;gap:0;margin-bottom:24px}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.step::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:1px;background:var(--card-border);z-index:0}
+.step:last-child::after{display:none}
+.step-num{width:28px;height:28px;border-radius:50%;border:2px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#fff;z-index:1;color:var(--text-muted);transition:.3s}
+.step-num.done{background:var(--green);border-color:var(--green);color:#fff}
+.step-num.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.step-label{font-size:11px;color:var(--text-muted);margin-top:4px;text-align:center}
+.step-label.active{color:var(--blue);font-weight:500}
+
+.convert-section{display:none}
+.convert-section.active{display:block}
+.toggle-card{border:1px solid var(--card-border);border-radius:8px;padding:14px;margin-bottom:12px;transition:.2s;cursor:pointer}
+.toggle-card.on{border-color:var(--blue);background:#f0f6ff}
+.toggle-card-head{display:flex;align-items:center;gap:10px}
+.toggle-card-title{font-size:13px;font-weight:600;flex:1}
+.toggle-card-body{margin-top:12px;display:none;border-top:1px solid var(--card-border);padding-top:12px}
+.toggle-card.on .toggle-card-body{display:block}
+
+.summary-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+.summary-row:last-child{border-bottom:none;font-weight:600;padding-top:10px}
+.summary-label{color:var(--text-secondary)}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;background:#e6edf3;color:var(--text-secondary);margin:2px}
+.bulk-bar{display:none;align-items:center;gap:10px;background:#0969da;color:#fff;padding:8px 20px;font-size:13px;flex-shrink:0}
+.bulk-bar.show{display:flex}
+
+.modal-overlay{display:none;position:absolute;inset:0;z-index:300;background:rgba(0,0,0,0.5);align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:10px;width:440px;max-width:95%;animation:modalIn .18s ease;overflow:hidden}
+@keyframes modalIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--card-border);display:flex;align-items:center;gap:8px}
+.modal-title{font-size:15px;font-weight:600;flex:1}
+.modal-body{padding:20px}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--card-border);display:flex;gap:8px;justify-content:flex-end}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--card-border);flex-shrink:0}
+.stat-card{background:#f6f8fa;border-radius:8px;padding:12px;text-align:center}
+.stat-num{font-size:22px;font-weight:700;color:var(--text-primary);line-height:1.2}
+.stat-label{font-size:11px;color:var(--text-muted);margin-top:3px}
+.stat-delta{font-size:11px;margin-top:2px}
+.delta-up{color:var(--green)}
+.delta-dn{color:var(--red)}
+
+.toast{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:8px;z-index:500;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.toast i{color:#3fb950;font-size:16px}
+
+.flag{display:inline-block;font-size:16px}
+</style>
+
+<div class="app-shell" style="position:relative" id="app">
+
+<nav class="top-nav">
+  <div class="nav-logo">⚡ <span>CRM</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('leads')"><i class="ti ti-users"></i>Leads</button>
+    <button class="nav-tab" onclick="showPage('leads')"><i class="ti ti-building"></i>Accounts</button>
+    <button class="nav-tab" onclick="showPage('leads')"><i class="ti ti-chart-dots"></i>Pipeline</button>
+    <button class="nav-tab" onclick="showPage('leads')"><i class="ti ti-activity"></i>Activities</button>
+    <button class="nav-tab" onclick="showPage('leads')"><i class="ti ti-presentation"></i>Reports</button>
+  </div>
+  <div class="nav-right">
+    <input class="nav-search" placeholder="Search CRM...">
+    <button class="btn-icon btn btn-secondary" style="border:none;background:none;color:#c9d1d9"><i class="ti ti-bell" style="font-size:18px"></i></button>
+    <div class="nav-avatar">JD</div>
+  </div>
+</nav>
+
+<div class="main-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Lead Management</div>
+      <button class="sidebar-item active" onclick="switchSidebar(this,'all')"><i class="ti ti-list"></i>All Leads<span class="sidebar-badge">1,284</span></button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'my')"><i class="ti ti-user-circle"></i>My Leads<span class="sidebar-badge">47</span></button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'hot')"><i class="ti ti-flame"></i>Hot Leads<span class="sidebar-badge hot">12</span></button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'new')"><i class="ti ti-sparkles"></i>New This Week<span class="sidebar-badge">28</span></button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'convert')"><i class="ti ti-arrows-exchange"></i>Converted<span class="sidebar-badge">341</span></button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'disq')"><i class="ti ti-x"></i>Disqualified<span class="sidebar-badge">89</span></button>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Views</div>
+      <button class="sidebar-item" onclick="switchSidebar(this,'score')"><i class="ti ti-chart-bar"></i>By Score</button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'source')"><i class="ti ti-link"></i>By Source</button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'owner')"><i class="ti ti-users-group"></i>By Owner</button>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Saved Views</div>
+      <button class="sidebar-item" onclick="switchSidebar(this,'sv1')"><i class="ti ti-bookmark"></i>Enterprise ICP</button>
+      <button class="sidebar-item" onclick="switchSidebar(this,'sv2')"><i class="ti ti-bookmark"></i>APAC Q3 Push</button>
+    </div>
+    <hr class="sidebar-divider">
+    <div class="sidebar-section">
+      <button class="sidebar-item" onclick="showPage('create')"><i class="ti ti-plus-circle"></i>New Lead</button>
+      <button class="sidebar-item" onclick="openImportModal()"><i class="ti ti-upload"></i>Import CSV</button>
+      <button class="sidebar-item"><i class="ti ti-settings"></i>Lead Settings</button>
+    </div>
+  </aside>
+
+  <div class="content" style="position:relative">
+
+    <div class="page active" id="page-leads">
+      <div class="page-header">
+        <div><div class="page-title">All Leads</div><div class="page-subtitle">1,284 leads · Last synced 2 min ago</div></div>
+        <button class="btn btn-secondary btn-sm ml-auto" onclick="openImportModal()"><i class="ti ti-upload"></i>Import</button>
+        <button class="btn btn-primary btn-sm" onclick="showPage('create')"><i class="ti ti-plus"></i>New Lead</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-num">1,284</div><div class="stat-label">Total Leads</div><div class="stat-delta delta-up">↑ 12% vs last month</div></div>
+        <div class="stat-card"><div class="stat-num">341</div><div class="stat-label">Converted</div><div class="stat-delta delta-up">↑ 26.6% CVR</div></div>
+        <div class="stat-card"><div class="stat-num">68</div><div class="stat-label">Avg Score</div><div class="stat-delta delta-up">↑ 4 pts this week</div></div>
+        <div class="stat-card"><div class="stat-num">4.2d</div><div class="stat-label">Avg Response</div><div class="stat-delta delta-dn">↓ 0.3d slower</div></div>
+      </div>
+      <div class="bulk-bar" id="bulkBar"><i class="ti ti-check-circle" style="font-size:16px"></i><span id="bulkCount">0 selected</span><button class="btn btn-sm" style="background:#388bfd;color:#fff;border:none;margin-left:12px" onclick="openAssignModal()"><i class="ti ti-user-plus"></i>Assign</button><button class="btn btn-sm" style="background:rgba(255,255,255,.15);color:#fff;border:none" onclick="showToast('Sequence enrolled!')"><i class="ti ti-list-check"></i>Add to Sequence</button><button class="btn btn-sm btn-danger" onclick="showToast('Leads deleted')"><i class="ti ti-trash"></i>Delete</button><button class="btn btn-sm btn-secondary" style="margin-left:auto;background:transparent;border-color:rgba(255,255,255,.3);color:#fff" onclick="clearSelection()"><i class="ti ti-x"></i>Clear</button></div>
+      <div class="toolbar">
+        <div class="search-box"><i class="ti ti-search"></i><input placeholder="Search leads, companies…" oninput="filterLeads(this.value)"></div>
+        <button class="filter-chip" onclick="toggleFilter(this,'NEW')"><i class="ti ti-sparkles" style="font-size:12px"></i>New</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'WORKING')"><i class="ti ti-loader" style="font-size:12px"></i>Working</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'QUALIFIED')"><i class="ti ti-circle-check" style="font-size:12px"></i>Qualified</button>
+        <button class="filter-chip" onclick="toggleFilter(this,'HOT')"><i class="ti ti-flame" style="font-size:12px"></i>Hot</button>
+        <button class="filter-chip" id="myLeadsChip" onclick="toggleFilter(this,'MY')"><i class="ti ti-user" style="font-size:12px"></i>Mine</button>
+        <div class="ml-auto" style="display:flex;gap:8px;align-items:center">
+          <select class="field-select" style="width:160px;padding:5px 28px 5px 8px;font-size:12px" onchange="sortLeads(this.value)">
+            <option value="score">Sort: Score ↓</option>
+            <option value="name">Sort: Name A-Z</option>
+            <option value="created">Sort: Newest</option>
+            <option value="company">Sort: Company</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" id="vbList" onclick="setView('list',this)"><i class="ti ti-list"></i></button>
+            <button class="view-btn" id="vbKan" onclick="setView('kanban',this)"><i class="ti ti-layout-columns"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="list-wrap" id="leadListWrap">
+        <table class="lead-table" id="leadTable">
+          <colgroup><col style="width:36px"><col style="width:200px"><col style="width:150px"><col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:100px"><col style="width:120px"></colgroup>
+          <thead><tr>
+            <th class="checkbox-cell"><input type="checkbox" class="checkbox" id="selectAll" onchange="toggleAll(this)"></th>
+            <th onclick="sortLeads('name')">Lead Name <i class="ti ti-selector sort-icon"></i></th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Priority</th>
+            <th onclick="sortLeads('score')">Score <i class="ti ti-selector sort-icon"></i></th>
+            <th>Owner</th>
+          </tr></thead>
+          <tbody id="leadTbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div class="pag-info" id="pagInfo">Showing 1–10 of 1,284 leads</div>
+        <button class="pag-btn" disabled><i class="ti ti-chevron-left"></i></button>
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn">2</button>
+        <button class="pag-btn">3</button>
+        <button class="pag-btn">…</button>
+        <button class="pag-btn">129</button>
+        <button class="pag-btn"><i class="ti ti-chevron-right"></i></button>
+      </div>
+    </div>
+
+    <div class="page" id="page-detail">
+      <div class="page-header">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('leads')"><i class="ti ti-arrow-left"></i>All Leads</button>
+        <div style="margin-left:4px"><div class="page-title" id="detailHeaderName">Lead Detail</div></div>
+        <div class="ml-auto" style="display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="openDisqualifyModal()"><i class="ti ti-x"></i>Disqualify</button>
+          <button class="btn btn-secondary btn-sm" onclick="openReassignModal()"><i class="ti ti-user-plus"></i>Reassign</button>
+          <button class="btn btn-primary btn-sm" onclick="showPage('convert')"><i class="ti ti-arrows-exchange"></i>Convert Lead</button>
+        </div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:20px" id="detailContent">
+        <div class="detail-hero" id="detailHero"></div>
+        <div class="detail-tabs">
+          <button class="detail-tab active" onclick="switchDetailTab(this,'overview')">Overview</button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'score')">Lead Score</button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'activity')">Activity (4)</button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'history')">History</button>
+        </div>
+        <div class="detail-panel active" id="dp-overview"></div>
+        <div class="detail-panel" id="dp-score"></div>
+        <div class="detail-panel" id="dp-activity"></div>
+        <div class="detail-panel" id="dp-history"></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-create">
+      <div class="page-header">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('leads')"><i class="ti ti-arrow-left"></i>Back</button>
+        <div><div class="page-title">New Lead</div><div class="page-subtitle">Capture a new lead into the CRM</div></div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:24px">
+        <div style="max-width:760px;margin:0 auto">
+          <div style="background:#fff;border:1px solid var(--card-border);border-radius:8px;padding:24px">
+            <div class="section-title"><i class="ti ti-user"></i>Contact Information</div>
+            <div class="grid-3">
+              <div class="field-group"><label class="field-label">Salutation</label><select class="field-select"><option>Mr.</option><option>Mrs.</option><option>Ms.</option><option>Dr.</option><option>Prof.</option></select></div>
+              <div class="field-group"><label class="field-label">First Name <span class="field-required">*</span></label><input class="field-input" id="f-firstName" placeholder="e.g. Sarah"><div class="field-error" id="e-firstName">First name is required</div></div>
+              <div class="field-group"><label class="field-label">Last Name <span class="field-required">*</span></label><input class="field-input" id="f-lastName" placeholder="e.g. Chen"><div class="field-error" id="e-lastName">Last name is required</div></div>
+            </div>
+            <div class="grid-2">
+              <div class="field-group"><label class="field-label">Email Address</label><input class="field-input" id="f-email" placeholder="sarah.chen@company.com" type="email"><div class="field-hint">Either email or phone is required</div></div>
+              <div class="field-group"><label class="field-label">Mobile Phone</label><input class="field-input" placeholder="+1 (555) 000-0000"></div>
+            </div>
+            <hr class="section-divider">
+            <div class="section-title"><i class="ti ti-building"></i>Company Information</div>
+            <div class="grid-2">
+              <div class="field-group"><label class="field-label">Company Name</label><input class="field-input" placeholder="Acme Corp"></div>
+              <div class="field-group"><label class="field-label">Job Title</label><input class="field-input" placeholder="VP of Engineering"></div>
+            </div>
+            <div class="grid-3">
+              <div class="field-group"><label class="field-label">Industry</label><select class="field-select"><option value="">Select…</option><option>SaaS / Software</option><option>Financial Services</option><option>Healthcare</option><option>Manufacturing</option><option>Retail</option><option>Professional Services</option></select></div>
+              <div class="field-group"><label class="field-label">Company Size</label><select class="field-select"><option value="">Select…</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–2,000</option><option>2,001–10,000</option><option>10,000+</option></select></div>
+              <div class="field-group"><label class="field-label">Annual Revenue</label><input class="field-input" placeholder="$2,000,000"></div>
+            </div>
+            <div class="field-group"><label class="field-label">Website</label><input class="field-input" placeholder="https://company.com"></div>
+            <hr class="section-divider">
+            <div class="section-title"><i class="ti ti-target"></i>Lead Qualification</div>
+            <div class="grid-3">
+              <div class="field-group"><label class="field-label">Lead Source <span class="field-required">*</span></label><select class="field-select"><option value="">Select…</option><option>Inbound Web Form</option><option>LinkedIn Campaign</option><option>Google Ads</option><option>Partner Referral</option><option>Event / Conference</option><option>Cold Outreach</option><option>Content Download</option></select></div>
+              <div class="field-group"><label class="field-label">Priority</label><select class="field-select"><option value="medium">Medium</option><option value="high">High</option><option value="critical">Critical</option><option value="low">Low</option></select></div>
+              <div class="field-group"><label class="field-label">Assign To</label><select class="field-select"><option>Auto-assign (round-robin)</option><option>James D. (me)</option><option>Priya Sharma</option><option>Marcus Lee</option><option>Elena Volkov</option></select></div>
+            </div>
+            <div class="grid-3">
+              <div class="field-group"><label class="field-label">UTM Source</label><input class="field-input" placeholder="google"></div>
+              <div class="field-group"><label class="field-label">UTM Campaign</label><input class="field-input" placeholder="q3-enterprise-2026"></div>
+              <div class="field-group"><label class="field-label">UTM Medium</label><input class="field-input" placeholder="cpc"></div>
+            </div>
+            <div class="field-group"><label class="field-label">Description / Notes</label><textarea class="field-input" rows="3" placeholder="Context about this lead, how they reached out, key talking points…"></textarea></div>
+            <div class="toggle-row"><div><div class="toggle-label">GDPR Consent</div><div class="toggle-hint">Lead has given consent for marketing communications</div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+            <div class="toggle-row"><div><div class="toggle-label">Do Not Contact</div><div class="toggle-hint">Prevents all automated outreach to this lead</div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+            <hr class="section-divider">
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+              <button class="btn btn-secondary" onclick="showPage('leads')">Cancel</button>
+              <button class="btn btn-secondary" onclick="showToast('Draft saved')"><i class="ti ti-device-floppy"></i>Save Draft</button>
+              <button class="btn btn-primary" onclick="submitNewLead()"><i class="ti ti-check"></i>Create Lead</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-convert">
+      <div class="page-header">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('detail')"><i class="ti ti-arrow-left"></i>Back to Lead</button>
+        <div><div class="page-title">Convert Lead</div><div class="page-subtitle" id="convertSubtitle">Converting lead to Account + Contact + Opportunity</div></div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:24px">
+        <div style="max-width:680px;margin:0 auto">
+          <div class="convert-steps" id="convertSteps">
+            <div class="step"><div class="step-num active" id="cs1">1</div><div class="step-label active">Account</div></div>
+            <div class="step"><div class="step-num" id="cs2">2</div><div class="step-label">Contact</div></div>
+            <div class="step"><div class="step-num" id="cs3">3</div><div class="step-label">Opportunity</div></div>
+            <div class="step"><div class="step-num" id="cs4">4</div><div class="step-label">Review</div></div>
+          </div>
+
+          <div style="background:#fff;border:1px solid var(--card-border);border-radius:8px;padding:24px">
+            <div class="convert-section active" id="cv1">
+              <div class="section-title"><i class="ti ti-building"></i>Account</div>
+              <div style="display:flex;gap:10px;margin-bottom:16px">
+                <button class="btn" id="accNew" style="flex:1;justify-content:center;padding:12px;flex-direction:column;gap:4px;border-color:var(--blue);background:#f0f6ff;color:var(--blue-text)" onclick="selectAccMode('new')">
+                  <i class="ti ti-plus-circle" style="font-size:20px"></i><span style="font-size:12px;font-weight:600">Create New Account</span>
+                </button>
+                <button class="btn" id="accExist" style="flex:1;justify-content:center;padding:12px;flex-direction:column;gap:4px" onclick="selectAccMode('exist')">
+                  <i class="ti ti-search" style="font-size:20px"></i><span style="font-size:12px;font-weight:600">Link Existing Account</span>
+                </button>
+              </div>
+              <div id="accNewFields">
+                <div class="grid-2">
+                  <div class="field-group"><label class="field-label">Account Name <span class="field-required">*</span></label><input class="field-input" value="Stellaris AI Technologies" id="f-accName"></div>
+                  <div class="field-group"><label class="field-label">Account Type</label><select class="field-select"><option>Prospect</option><option>Customer</option><option>Partner</option></select></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field-group"><label class="field-label">Website</label><input class="field-input" value="https://stellarisai.io"></div>
+                  <div class="field-group"><label class="field-label">Industry</label><select class="field-select"><option selected>SaaS / Software</option><option>Financial Services</option></select></div>
+                </div>
+              </div>
+              <div id="accExistFields" style="display:none">
+                <div class="field-group"><label class="field-label">Search Accounts</label><input class="field-input" placeholder="Type to search existing accounts…"></div>
+              </div>
+            </div>
+
+            <div class="convert-section" id="cv2">
+              <div class="section-title"><i class="ti ti-user"></i>Contact</div>
+              <div style="display:flex;gap:10px;margin-bottom:16px">
+                <button class="btn" id="conNew" style="flex:1;justify-content:center;padding:12px;flex-direction:column;gap:4px;border-color:var(--blue);background:#f0f6ff;color:var(--blue-text)" onclick="selectConMode('new')">
+                  <i class="ti ti-plus-circle" style="font-size:20px"></i><span style="font-size:12px;font-weight:600">Create New Contact</span>
+                </button>
+                <button class="btn" id="conExist" style="flex:1;justify-content:center;padding:12px;flex-direction:column;gap:4px" onclick="selectConMode('exist')">
+                  <i class="ti ti-link" style="font-size:20px"></i><span style="font-size:12px;font-weight:600">Link Existing Contact</span>
+                </button>
+              </div>
+              <div class="grid-2">
+                <div class="field-group"><label class="field-label">First Name <span class="field-required">*</span></label><input class="field-input" value="Aiko" id="con-fn"></div>
+                <div class="field-group"><label class="field-label">Last Name <span class="field-required">*</span></label><input class="field-input" value="Tanaka" id="con-ln"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field-group"><label class="field-label">Email</label><input class="field-input" value="aiko.tanaka@stellarisai.io"></div>
+                <div class="field-group"><label class="field-label">Job Title</label><input class="field-input" value="Head of Infrastructure"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field-group"><label class="field-label">Seniority</label><select class="field-select"><option>Director</option><option>VP</option><option>C-Suite</option><option>Manager</option></select></div>
+                <div class="field-group"><label class="field-label">Role in Deal</label><select class="field-select"><option>Technical Buyer</option><option>Economic Buyer</option><option>Champion</option><option>Influencer</option></select></div>
+              </div>
+            </div>
+
+            <div class="convert-section" id="cv3">
+              <div class="section-title"><i class="ti ti-chart-dots"></i>Opportunity</div>
+              <div class="toggle-card on" id="createOppCard" onclick="toggleOppCard()">
+                <div class="toggle-card-head">
+                  <div class="toggle-card-title">Create Opportunity</div>
+                  <span class="badge badge-new" style="pointer-events:none">Recommended</span>
+                  <button class="toggle on" id="oppToggle" style="pointer-events:none"></button>
+                </div>
+                <div class="toggle-card-body">
+                  <div class="field-group"><label class="field-label">Opportunity Name <span class="field-required">*</span></label><input class="field-input" value="Stellaris AI — Enterprise Platform Deal"></div>
+                  <div class="grid-2">
+                    <div class="field-group"><label class="field-label">Pipeline</label><select class="field-select"><option>Enterprise Sales Pipeline</option><option>Mid-Market</option></select></div>
+                    <div class="field-group"><label class="field-label">Stage</label><select class="field-select"><option>Qualification</option><option>Discovery</option><option>Proposal</option></select></div>
+                  </div>
+                  <div class="grid-3">
+                    <div class="field-group"><label class="field-label">Deal Value</label><input class="field-input" value="185,000" placeholder="0.00"></div>
+                    <div class="field-group"><label class="field-label">Currency</label><select class="field-select"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+                    <div class="field-group"><label class="field-label">Close Date <span class="field-required">*</span></label><input class="field-input" type="date" value="2026-09-30"></div>
+                  </div>
+                  <div class="field-group"><label class="field-label">Deal Type</label><select class="field-select"><option>New Business</option><option>Upsell</option><option>Renewal</option></select></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="convert-section" id="cv4">
+              <div class="section-title"><i class="ti ti-circle-check"></i>Review & Confirm</div>
+              <div style="background:#f6f8fa;border-radius:8px;padding:16px;margin-bottom:16px">
+                <div class="summary-row"><span class="summary-label">Account</span><span style="font-weight:500">Stellaris AI Technologies <span class="badge badge-new" style="margin-left:6px">New</span></span></div>
+                <div class="summary-row"><span class="summary-label">Contact</span><span style="font-weight:500">Aiko Tanaka — Technical Buyer <span class="badge badge-new" style="margin-left:6px">New</span></span></div>
+                <div class="summary-row"><span class="summary-label">Opportunity</span><span style="font-weight:500">Stellaris AI — Enterprise Platform Deal</span></div>
+                <div class="summary-row"><span class="summary-label">Pipeline / Stage</span><span>Enterprise Sales Pipeline → Qualification</span></div>
+                <div class="summary-row"><span class="summary-label">Deal Value</span><span>$185,000 · Close Sep 30, 2026</span></div>
+                <div class="summary-row"><span class="summary-label">Lead status after</span><span><span class="badge badge-converted">Converted</span></span></div>
+              </div>
+              <div class="field-group"><label class="field-label">Conversion Note (optional)</label><textarea class="field-input" rows="2" placeholder="Add any notes to be logged as an activity on conversion…"></textarea></div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:space-between;margin-top:24px;padding-top:16px;border-top:1px solid var(--card-border)">
+              <button class="btn btn-secondary" id="cvBack" onclick="convertNav(-1)" style="display:none"><i class="ti ti-arrow-left"></i>Back</button>
+              <button class="btn btn-secondary" onclick="showPage('detail')" id="cvCancel">Cancel</button>
+              <button class="btn btn-primary" id="cvNext" onclick="convertNav(1)" style="margin-left:auto">Next: Contact <i class="ti ti-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="drawerOverlay">
+      <div class="overlay-backdrop" onclick="closeDrawer()"></div>
+      <div class="drawer">
+        <div class="drawer-header">
+          <div class="drawer-title" id="drawerTitle">Quick View</div>
+          <button class="btn btn-icon btn-secondary" style="margin-left:auto" onclick="closeDrawer()"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+        <div class="drawer-footer" id="drawerFooter">
+          <button class="btn btn-secondary" onclick="closeDrawer()">Close</button>
+          <button class="btn btn-primary" onclick="showPage('detail');closeDrawer()"><i class="ti ti-external-link"></i>Open Full Detail</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="disqualModal">
+      <div class="modal">
+        <div class="modal-header"><i class="ti ti-alert-circle" style="color:var(--red);font-size:18px"></i><div class="modal-title">Disqualify Lead</div><button class="btn btn-icon btn-secondary" onclick="closeAllModals()"><i class="ti ti-x"></i></button></div>
+        <div class="modal-body">
+          <div class="field-group"><label class="field-label">Reason <span class="field-required">*</span></label><select class="field-select"><option value="">Select reason…</option><option>Bad fit — wrong industry</option><option>Bad fit — too small</option><option>No budget</option><option>No authority</option><option>No need</option><option>Bad timing</option><option>Competitor won</option><option>Duplicate lead</option></select></div>
+          <div class="field-group"><label class="field-label">Detail</label><textarea class="field-input" rows="3" placeholder="Additional context…"></textarea></div>
+          <div class="toggle-row"><div><div class="toggle-label">Set Do Not Contact</div><div class="toggle-hint">Block all future outreach</div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAllModals()">Cancel</button><button class="btn btn-danger" onclick="showToast('Lead disqualified');closeAllModals()"><i class="ti ti-x"></i>Disqualify</button></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="reassignModal">
+      <div class="modal">
+        <div class="modal-header"><i class="ti ti-user-plus" style="color:var(--blue);font-size:18px"></i><div class="modal-title">Reassign Lead</div><button class="btn btn-icon btn-secondary" onclick="closeAllModals()"><i class="ti ti-x"></i></button></div>
+        <div class="modal-body">
+          <div class="field-group"><label class="field-label">Assign To <span class="field-required">*</span></label><select class="field-select"><option value="">Select rep…</option><option>Priya Sharma</option><option>Marcus Lee</option><option>Elena Volkov</option><option>Daniel Kim</option><option>Fatima Hassan</option></select></div>
+          <div class="field-group"><label class="field-label">Reason</label><select class="field-select"><option>Territory change</option><option>Rep capacity</option><option>Escalation</option><option>Skills match</option><option>Manual</option></select></div>
+          <div class="field-group"><label class="field-label">Note to new owner</label><input class="field-input" placeholder="Handoff notes…"></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAllModals()">Cancel</button><button class="btn btn-primary" onclick="showToast('Lead reassigned to Priya Sharma');closeAllModals()"><i class="ti ti-check"></i>Reassign</button></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="assignModal">
+      <div class="modal">
+        <div class="modal-header"><i class="ti ti-user-plus" style="color:var(--blue);font-size:18px"></i><div class="modal-title">Bulk Assign Leads</div><button class="btn btn-icon btn-secondary" onclick="closeAllModals()"><i class="ti ti-x"></i></button></div>
+        <div class="modal-body">
+          <div style="background:#f0f6ff;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:13px;color:var(--blue-text)"><i class="ti ti-info-circle" style="vertical-align:-2px"></i> Assigning <strong id="assignCount">0</strong> selected leads</div>
+          <div class="field-group"><label class="field-label">Assign To <span class="field-required">*</span></label><select class="field-select"><option value="">Select rep or team…</option><option>Priya Sharma</option><option>Marcus Lee</option><option>Elena Volkov</option><option>Auto round-robin</option></select></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAllModals()">Cancel</button><button class="btn btn-primary" onclick="showToast('Leads assigned');closeAllModals();clearSelection()"><i class="ti ti-check"></i>Assign</button></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="importModal">
+      <div class="modal">
+        <div class="modal-header"><i class="ti ti-upload" style="color:var(--blue);font-size:18px"></i><div class="modal-title">Import Leads from CSV</div><button class="btn btn-icon btn-secondary" onclick="closeAllModals()"><i class="ti ti-x"></i></button></div>
+        <div class="modal-body">
+          <div style="border:2px dashed var(--card-border);border-radius:8px;padding:32px;text-align:center;margin-bottom:16px;cursor:pointer" onclick="showToast('File picker would open here')">
+            <i class="ti ti-file-upload" style="font-size:32px;color:var(--text-muted);display:block;margin-bottom:8px"></i>
+            <div style="font-size:13px;font-weight:500">Drop CSV file here or click to browse</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Max 1,000 rows per import · UTF-8 encoding</div>
+          </div>
+          <div class="field-group"><label class="field-label">Duplicate Handling</label><select class="field-select"><option>Skip duplicates (same email)</option><option>Update existing leads</option><option>Create as new</option></select></div>
+          <div class="field-group"><label class="field-label">Assign All To</label><select class="field-select"><option>Auto round-robin</option><option>Priya Sharma</option><option>Marcus Lee</option></select></div>
+        </div>
+        <div class="modal-footer"><button class="btn btn-secondary" onclick="closeAllModals()">Cancel</button><button class="btn btn-primary" onclick="showToast('Import job started — job ID: IMP-2847');closeAllModals()"><i class="ti ti-upload"></i>Start Import</button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="ti ti-circle-check"></i><span id="toastMsg">Done</span></div>
+  </div>
+</div>
+</div>
+
+<script>
+const leads=[
+  {id:'L001',first:'Aiko',last:'Tanaka',company:'Stellaris AI Technologies',title:'Head of Infrastructure',email:'aiko.tanaka@stellarisai.io',status:'QUALIFIED',rating:'HOT',priority:'HIGH',score:87,owner:'PS',ownerName:'Priya Sharma',source:'LinkedIn Campaign',country:'JP',created:'2026-06-01',utm:'q3-enterprise'},
+  {id:'L002',first:'Marcus',last:'Weber',company:'Nordvault Capital',title:'CTO',email:'m.weber@nordvault.com',status:'WORKING',rating:'WARM',priority:'HIGH',score:74,owner:'ML',ownerName:'Marcus Lee',source:'Content Download',country:'DE',created:'2026-06-03',utm:'whitepaper-cfo'},
+  {id:'L003',first:'Priya',last:'Nair',company:'HealthSync Labs',title:'VP Engineering',email:'p.nair@healthsync.io',status:'NEW',rating:'WARM',priority:'MEDIUM',score:61,owner:'JD',ownerName:'James D.',source:'Inbound Web Form',country:'IN',created:'2026-06-05',utm:'organic'},
+  {id:'L004',first:'Carlos',last:'Reyes',company:'MegaRetail SA',title:'Director IT',email:'c.reyes@megaretail.mx',status:'NURTURING',rating:'COLD',priority:'LOW',score:38,owner:'EV',ownerName:'Elena Volkov',source:'Partner Referral',country:'MX',created:'2026-05-28',utm:'partner-accel'},
+  {id:'L005',first:'Sophie',last:'Beaumont',company:'EuroLogistics GmbH',title:'Head of Digital',email:'s.beaumont@eurologistics.de',status:'QUALIFIED',rating:'HOT',priority:'CRITICAL',score:92,owner:'PS',ownerName:'Priya Sharma',source:'Event / Conference',country:'FR',created:'2026-06-06',utm:'saasconf26'},
+  {id:'L006',first:'David',last:'Okafor',company:'TerraBank Nigeria',title:'EVP Technology',email:'d.okafor@terrabank.ng',status:'WORKING',rating:'WARM',priority:'HIGH',score:69,owner:'DK',ownerName:'Daniel Kim',source:'Cold Outreach',country:'NG',created:'2026-06-04',utm:'outbound-seq3'},
+  {id:'L007',first:'Yuki',last:'Sato',company:'AutoDrive Systems',title:'Principal Architect',email:'y.sato@autodrive.jp',status:'NEW',rating:'WARM',priority:'MEDIUM',score:55,owner:'JD',ownerName:'James D.',source:'Google Ads',country:'JP',created:'2026-06-07',utm:'brand-search'},
+  {id:'L008',first:'Amara',last:'Osei',company:'CleanEnergy Africa',title:'CEO',email:'a.osei@cleanenergy.gh',status:'QUALIFIED',rating:'HOT',priority:'CRITICAL',score:95,owner:'FH',ownerName:'Fatima Hassan',source:'Partner Referral',country:'GH',created:'2026-06-02',utm:'partner-greenbiz'},
+  {id:'L009',first:'Ivan',last:'Petrov',company:'CyberGuard Eastern',title:'CISO',email:'i.petrov@cyberguard.bg',status:'WORKING',rating:'WARM',priority:'HIGH',score:71,owner:'ML',ownerName:'Marcus Lee',source:'LinkedIn Campaign',country:'BG',created:'2026-06-05',utm:'sec-summit'},
+  {id:'L010',first:'Mei',last:'Zhang',company:'SkyPharma Biotech',title:'Head of IT',email:'m.zhang@skypharma.cn',status:'NEW',rating:'COLD',priority:'MEDIUM',score:44,owner:'EV',ownerName:'Elena Volkov',source:'Google Ads',country:'CN',created:'2026-06-08',utm:'pharma-kw'},
+];
+const avatarColors=['#0969da','#1a7f37','#9a6700','#8250df','#d1242f','#bc4c00'];
+let selectedLeads=new Set(),activeFilters=new Set(),currentLead=null,convertStep=1;
+
+function getAvatarColor(initials){return avatarColors[initials.charCodeAt(0)%avatarColors.length]}
+function getInitials(o){return o.split(' ').map(w=>w[0]).join('').toUpperCase()}
+function scoreColor(s){return s>=80?'var(--green)':s>=60?'var(--amber)':'var(--red)'}
+
+function renderLeads(data){
+  const tbody=document.getElementById('leadTbody');
+  tbody.innerHTML=data.map(l=>{
+    const sel=selectedLeads.has(l.id);
+    const av=l.owner;const avColor=avatarColors[av.charCodeAt(0)%avatarColors.length];
+    return `<tr class="${sel?'selected':''}" data-id="${l.id}">
+      <td class="checkbox-cell"><input type="checkbox" class="checkbox" ${sel?'checked':''} onchange="toggleLead('${l.id}',this)" onclick="e=>e.stopPropagation()"></td>
+      <td onclick="openLeadDetail('${l.id}')"><div style="display:flex;align-items:center;gap:8px">
+        <div class="avatar-sm" style="background:${avColor}20;color:${avColor}">${l.first[0]}${l.last[0]}</div>
+        <div><div style="font-weight:500;font-size:13px">${l.first} ${l.last}</div><div style="font-size:11px;color:var(--text-muted)">${l.email}</div></div></div></td>
+      <td onclick="openLeadDetail('${l.id}')" style="font-size:12px">${l.company}<div style="font-size:11px;color:var(--text-muted)">${l.title}</div></td>
+      <td onclick="openLeadDetail('${l.id}')"><span class="badge badge-${l.status.toLowerCase()}">${l.status}</span></td>
+      <td onclick="openLeadDetail('${l.id}')"><span class="badge badge-${l.rating.toLowerCase()}">${l.rating}</span></td>
+      <td onclick="openLeadDetail('${l.id}')"><span class="badge badge-${l.priority.toLowerCase()}">${l.priority}</span></td>
+      <td onclick="openLeadDetail('${l.id}')"><div class="score-bar"><div class="score-track"><div class="score-fill" style="width:${l.score}%;background:${scoreColor(l.score)}"></div></div><span class="score-num" style="color:${scoreColor(l.score)}">${l.score}</span></div></td>
+      <td onclick="openQuickView('${l.id}')"><div style="display:flex;align-items:center;gap:6px"><div class="avatar-sm" style="background:${avColor}20;color:${avColor};font-size:10px">${av}</div><span style="font-size:12px">${l.ownerName}</span></div></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterLeads(q){
+  let d=leads;
+  if(q)d=d.filter(l=>`${l.first} ${l.last} ${l.company} ${l.email}`.toLowerCase().includes(q.toLowerCase()));
+  activeFilters.forEach(f=>{
+    if(f==='HOT')d=d.filter(l=>l.rating==='HOT');
+    else if(f==='MY')d=d.filter(l=>l.owner==='JD');
+    else d=d.filter(l=>l.status===f);
+  });
+  renderLeads(d);
+}
+function toggleFilter(el,f){el.classList.toggle('on');activeFilters.has(f)?activeFilters.delete(f):activeFilters.add(f);filterLeads('')}
+function sortLeads(by){
+  const d=[...leads].sort((a,b)=>by==='score'?b.score-a.score:by==='name'?(a.last+a.first).localeCompare(b.last+b.first):by==='created'?b.created.localeCompare(a.created):a.company.localeCompare(b.company));
+  renderLeads(d);
+}
+function toggleLead(id,cb){cb.checked?selectedLeads.add(id):selectedLeads.delete(id);updateBulkBar();document.querySelector(`tr[data-id="${id}"]`).classList.toggle('selected',cb.checked)}
+function toggleAll(cb){leads.forEach(l=>{selectedLeads[cb.checked?'add':'delete'](l.id);const r=document.querySelector(`tr[data-id="${l.id}"]`);if(r){r.classList.toggle('selected',cb.checked);r.querySelector('.checkbox').checked=cb.checked}});updateBulkBar()}
+function updateBulkBar(){const n=selectedLeads.size,b=document.getElementById('bulkBar');b.classList.toggle('show',n>0);document.getElementById('bulkCount').textContent=`${n} selected`;document.getElementById('assignCount').textContent=n}
+function clearSelection(){selectedLeads.clear();updateBulkBar();document.querySelectorAll('.checkbox').forEach(c=>c.checked=false);document.querySelectorAll('.selected').forEach(r=>r.classList.remove('selected'))}
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.overlay,.modal-overlay').forEach(el=>el.classList.remove('open'));
+}
+function switchSidebar(el,key){document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
+function setView(v,btn){document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function switchDetailTab(el,tab){
+  document.querySelectorAll('.detail-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.detail-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');document.getElementById('dp-'+tab).classList.add('active');
+}
+
+function openLeadDetail(id){
+  currentLead=leads.find(l=>l.id===id);
+  if(!currentLead)return;
+  document.getElementById('detailHeaderName').textContent=`${currentLead.first} ${currentLead.last}`;
+  renderDetailHero(currentLead);renderDetailPanels(currentLead);
+  showPage('detail');
+}
+function renderDetailHero(l){
+  const av=l.owner;const avColor=avatarColors[av.charCodeAt(0)%avatarColors.length];
+  document.getElementById('detailHero').innerHTML=`
+    <div style="display:flex;align-items:flex-start;gap:16px">
+      <div style="width:56px;height:56px;border-radius:50%;background:${avColor}20;color:${avColor};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0">${l.first[0]}${l.last[0]}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <div class="detail-name">${l.first} ${l.last}</div>
+          <span class="badge badge-${l.status.toLowerCase()}">${l.status}</span>
+          <span class="badge badge-${l.rating.toLowerCase()}">${l.rating}</span>
+          <span class="badge badge-${l.priority.toLowerCase()}">${l.priority}</span>
+        </div>
+        <div class="detail-meta">
+          <div class="detail-meta-item"><i class="ti ti-briefcase"></i>${l.title}</div>
+          <div class="detail-meta-item"><i class="ti ti-building"></i>${l.company}</div>
+          <div class="detail-meta-item"><i class="ti ti-mail"></i>${l.email}</div>
+          <div class="detail-meta-item"><i class="ti ti-source-code"></i>${l.source}</div>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Lead Score</div>
+        <div style="font-size:28px;font-weight:700;color:${scoreColor(l.score)};line-height:1">${l.score}</div>
+        <div style="font-size:10px;color:var(--text-muted)">out of 100</div>
+      </div>
+    </div>`;
+}
+function renderDetailPanels(l){
+  document.getElementById('dp-overview').innerHTML=`
+    <div class="info-grid">
+      <div class="info-card"><div class="info-card-label">Owner</div><div class="info-card-value">${l.ownerName}</div><div class="info-card-subvalue">Assigned ${l.created}</div></div>
+      <div class="info-card"><div class="info-card-label">Lead Source</div><div class="info-card-value">${l.source}</div><div class="info-card-subvalue">UTM: ${l.utm||'—'}</div></div>
+      <div class="info-card"><div class="info-card-label">Company</div><div class="info-card-value">${l.company}</div><div class="info-card-subvalue">${l.title}</div></div>
+      <div class="info-card"><div class="info-card-label">Contact</div><div class="info-card-value">${l.email}</div><div class="info-card-subvalue">Mobile: —</div></div>
+      <div class="info-card"><div class="info-card-label">Created</div><div class="info-card-value">${l.created}</div><div class="info-card-subvalue">ID: ${l.id}</div></div>
+      <div class="info-card"><div class="info-card-label">Status</div><div class="info-card-value">${l.status}</div><div class="info-card-subvalue">Rating: ${l.rating} · Priority: ${l.priority}</div></div>
+    </div>
+    <div style="margin-top:4px"><div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:8px">QUALIFICATION</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div style="background:#f0f6ff;border-radius:6px;padding:8px 14px;font-size:12px;color:var(--blue-text)"><i class="ti ti-circle-check"></i> Budget confirmed</div>
+      <div style="background:#f6f8fa;border-radius:6px;padding:8px 14px;font-size:12px;color:var(--text-muted)"><i class="ti ti-circle"></i> Authority pending</div>
+      <div style="background:#f0f6ff;border-radius:6px;padding:8px 14px;font-size:12px;color:var(--blue-text)"><i class="ti ti-circle-check"></i> Need confirmed</div>
+      <div style="background:#f6f8fa;border-radius:6px;padding:8px 14px;font-size:12px;color:var(--text-muted)"><i class="ti ti-circle"></i> Timeline unclear</div>
+    </div></div>`;
+  document.getElementById('dp-score').innerHTML=`
+    <div class="score-hero">
+      <div class="score-circle"><div class="score-circle-num">${l.score}</div><div class="score-circle-label">SCORE</div></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600;margin-bottom:4px">AI Conversion Probability: ${Math.round(l.score*0.42)}%</div>
+      <div style="font-size:12px;color:var(--blue-text)">Scoring model: Enterprise ICP v3 · Updated today</div></div>
+    </div>
+    ${[['Job Title Match (VP+)',l.score>70?85:40],['Company Size Band (201-2K)',l.score>60?78:35],['Industry Fit (SaaS/FS/HC)',l.score>80?90:55],['Email Engagement',l.score>75?72:30],['Website Visits',l.score>65?60:20]].map(([sig,pct])=>`
+    <div class="score-signal"><span class="score-signal-label">${sig}</span><div class="score-track" style="flex:1;height:6px"><div class="score-fill" style="width:${pct}%;background:${scoreColor(pct)}"></div></div><span class="score-num" style="color:${scoreColor(pct)}">${pct}</span></div>`).join('')}
+    <div style="margin-top:16px;padding:12px;background:var(--amber-light);border-radius:6px;font-size:12px;color:var(--amber-text)"><i class="ti ti-bulb"></i> <strong>AI Recommendation:</strong> Decision-maker authority not confirmed. Schedule a call to identify the economic buyer before advancing to opportunity.</div>`;
+  document.getElementById('dp-activity').innerHTML=`
+    ${[
+      {type:'email',icon:'ti-mail',color:'#0969da',title:'Sent intro email',time:'2h ago',desc:'Subject: "Transforming your infrastructure with AI"'},
+      {type:'call',icon:'ti-phone',color:'#1a7f37',title:'Discovery call — 28 min',time:'Yesterday',desc:'Discussed pain points around scaling. Next: demo.'},
+      {type:'note',icon:'ti-notes',color:'#9a6700',title:'Internal note',time:'2 days ago',desc:'Strong champion. Budget in Q3. Has 3 competing vendors.'},
+      {type:'email',icon:'ti-mail',color:'#0969da',title:'Received reply',time:'3 days ago',desc:'Positive response — wants to see pricing model.'},
+    ].map(a=>`<div class="timeline-item"><div class="tl-icon" style="background:${a.color}20;color:${a.color}"><i class="ti ${a.icon}"></i></div><div class="tl-body"><div class="tl-head"><span class="tl-title">${a.title}</span><span class="tl-time">${a.time}</span></div><div class="tl-desc">${a.desc}</div></div></div>`).join('')}
+    <button class="btn btn-secondary btn-sm" style="margin-top:4px" onclick="showToast('Activity logged!')"><i class="ti ti-plus"></i>Log Activity</button>`;
+  document.getElementById('dp-history').innerHTML=`
+    ${[
+      {op:'UPDATE',field:'status',old:'NEW',new:'QUALIFIED',by:'Priya Sharma',at:'Jun 6 2026, 14:22'},
+      {op:'UPDATE',field:'leadScore',old:'54',new:'87',by:'System (AI)',at:'Jun 5 2026, 09:00'},
+      {op:'UPDATE',field:'owner',old:'James D.',new:'Priya Sharma',by:'James D.',at:'Jun 4 2026, 11:33'},
+      {op:'INSERT',field:'—',old:'—',new:'Lead created',by:'LinkedIn Integration',at:'Jun 1 2026, 08:15'},
+    ].map(h=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:12px">
+      <span class="badge ${h.op==='INSERT'?'badge-new':'badge-working'}" style="min-width:52px;justify-content:center">${h.op}</span>
+      <span style="color:var(--text-muted);min-width:80px">${h.field}</span>
+      <span style="color:var(--text-muted)">${h.old} → </span>
+      <span style="font-weight:500">${h.new}</span>
+      <span style="margin-left:auto;color:var(--text-muted)">${h.by} · ${h.at}</span>
+    </div>`).join('')}`;
+}
+
+function openQuickView(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;currentLead=l;
+  const avColor=avatarColors[l.owner.charCodeAt(0)%avatarColors.length];
+  document.getElementById('drawerTitle').textContent=`${l.first} ${l.last}`;
+  document.getElementById('drawerBody').innerHTML=`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div style="width:48px;height:48px;border-radius:50%;background:${avColor}20;color:${avColor};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">${l.first[0]}${l.last[0]}</div>
+      <div><div style="font-size:15px;font-weight:600">${l.first} ${l.last}</div><div style="font-size:12px;color:var(--text-secondary)">${l.title} · ${l.company}</div></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:16px"><span class="badge badge-${l.status.toLowerCase()}">${l.status}</span><span class="badge badge-${l.rating.toLowerCase()}">${l.rating}</span><span class="badge badge-${l.priority.toLowerCase()}">${l.priority}</span></div>
+    <div class="info-grid" style="grid-template-columns:1fr;gap:8px">
+      <div class="info-card"><div class="info-card-label">Score</div><div style="display:flex;align-items:center;gap:10px"><div class="score-track" style="flex:1;height:8px"><div class="score-fill" style="width:${l.score}%;background:${scoreColor(l.score)}"></div></div><span style="font-weight:700;color:${scoreColor(l.score)}">${l.score}/100</span></div></div>
+      <div class="info-card"><div class="info-card-label">Contact</div><div class="info-card-value"><i class="ti ti-mail" style="font-size:13px;vertical-align:-2px;margin-right:4px"></i>${l.email}</div></div>
+      <div class="info-card"><div class="info-card-label">Source</div><div class="info-card-value">${l.source}</div></div>
+      <div class="info-card"><div class="info-card-label">Owner</div><div class="info-card-value">${l.ownerName}</div></div>
+    </div>`;
+  document.getElementById('drawerOverlay').classList.add('open');
+}
+function closeDrawer(){document.getElementById('drawerOverlay').classList.remove('open')}
+function openDisqualifyModal(){document.getElementById('disqualModal').classList.add('open')}
+function openReassignModal(){document.getElementById('reassignModal').classList.add('open')}
+function openAssignModal(){document.getElementById('assignModal').classList.add('open')}
+function openImportModal(){document.getElementById('importModal').classList.add('open')}
+function closeAllModals(){document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'))}
+
+let convertStep_=1;
+function convertNav(dir){
+  convertStep_=Math.max(1,Math.min(4,convertStep_+dir));
+  document.querySelectorAll('.convert-section').forEach((s,i)=>s.classList.toggle('active',i+1===convertStep_));
+  for(let i=1;i<=4;i++){const el=document.getElementById('cs'+i);el.className='step-num'+(i<convertStep_?' done':i===convertStep_?' active':'');document.querySelectorAll('.step-label')[i-1].className='step-label'+(i===convertStep_?' active':'')}
+  document.getElementById('cvBack').style.display=convertStep_>1?'':'none';
+  document.getElementById('cvCancel').style.display=convertStep_===1?'':'none';
+  const nextBtn=document.getElementById('cvNext');
+  if(convertStep_===4){nextBtn.innerHTML='<i class="ti ti-check"></i>Convert Lead';nextBtn.onclick=()=>{showToast('🎉 Lead converted! Account + Contact + Opportunity created.');showPage('leads')}}
+  else{const labels=['Next: Contact','Next: Opportunity','Review & Confirm'];nextBtn.innerHTML=labels[convertStep_-1]+' <i class="ti ti-arrow-right"></i>';nextBtn.onclick=()=>convertNav(1)}
+}
+function selectAccMode(m){
+  document.getElementById('accNew').style.borderColor=m==='new'?'var(--blue)':'var(--card-border)';
+  document.getElementById('accNew').style.background=m==='new'?'#f0f6ff':'#fff';
+  document.getElementById('accExist').style.borderColor=m==='exist'?'var(--blue)':'var(--card-border)';
+  document.getElementById('accExist').style.background=m==='exist'?'#f0f6ff':'#fff';
+  document.getElementById('accNewFields').style.display=m==='new'?'block':'none';
+  document.getElementById('accExistFields').style.display=m==='exist'?'block':'none';
+}
+function selectConMode(m){
+  document.getElementById('conNew').style.borderColor=m==='new'?'var(--blue)':'var(--card-border)';
+  document.getElementById('conNew').style.background=m==='new'?'#f0f6ff':'#fff';
+  document.getElementById('conExist').style.borderColor=m==='exist'?'var(--blue)':'var(--card-border)';
+  document.getElementById('conExist').style.background=m==='exist'?'#f0f6ff':'#fff';
+}
+function toggleOppCard(){
+  const card=document.getElementById('createOppCard'),tog=document.getElementById('oppToggle');
+  card.classList.toggle('on');tog.classList.toggle('on');
+}
+
+function submitNewLead(){
+  const fn=document.getElementById('f-firstName').value.trim();
+  const ln=document.getElementById('f-lastName').value.trim();
+  let ok=true;
+  document.getElementById('e-firstName').classList.toggle('show',!fn);if(!fn)ok=false;
+  document.getElementById('e-lastName').classList.toggle('show',!ln);if(!ln)ok=false;
+  document.getElementById('f-firstName').style.borderColor=fn?'':'var(--red)';
+  document.getElementById('f-lastName').style.borderColor=ln?'':'var(--red)';
+  if(ok){showToast('Lead created: '+fn+' '+ln);showPage('leads')}
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+renderLeads(leads);
+</script>

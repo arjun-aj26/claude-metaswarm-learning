@@ -1,0 +1,511 @@
+// ─────────────────────────────────────────────────────────────
+// Enterprise CRM — Global Styles
+// Design tokens match the prototype (Enterprise_CRM_Prototype.html)
+// ─────────────────────────────────────────────────────────────
+
+@use '@angular/material' as mat;
+@include mat.core();
+
+// Design tokens
+:root {
+  // Brand
+  --crm-navy:       #1B3A6B;
+  --crm-blue:       #2563EB;
+  --crm-blue-light: #ddf4ff;
+  --crm-blue-text:  #0550ae;
+  --crm-accent:     #60A5FA;
+
+  // Neutral
+  --crm-bg:         #f6f8fa;
+  --crm-surface:    #ffffff;
+  --crm-border:     #d0d7de;
+  --crm-border-muted: #e8ecf0;
+  --crm-text:       #1f2328;
+  --crm-text-sec:   #656d76;
+  --crm-text-muted: #848d97;
+
+  // Nav
+  --crm-nav-bg:     #1B3A6B;
+  --crm-nav-border: #30363d;
+  --crm-sidebar-bg: #ffffff;
+  --crm-sidebar-w:  220px;
+  --crm-topbar-h:   52px;
+
+  // Status colours
+  --crm-green:      #1a7f37;
+  --crm-green-bg:   #dafbe1;
+  --crm-amber:      #9a6700;
+  --crm-amber-bg:   #fff8c5;
+  --crm-red:        #d1242f;
+  --crm-red-bg:     #ffebe9;
+  --crm-purple:     #8250df;
+  --crm-purple-bg:  #fbefff;
+  --crm-orange:     #bc4c00;
+  --crm-orange-bg:  #fff1e5;
+
+  // Radius + shadow
+  --crm-r:          6px;
+  --crm-r-lg:       10px;
+  --crm-shadow-sm:  0 1px 3px rgba(0,0,0,.06);
+  --crm-shadow:     0 2px 8px rgba(0,0,0,.10);
+  --crm-shadow-lg:  0 8px 24px rgba(0,0,0,.14);
+
+  // Typography
+  --crm-font:       'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --crm-font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+}
+
+// ─── Reset ────────────────────────────────────────────────────
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  font-family: var(--crm-font);
+  font-size: 14px;
+  color: var(--crm-text);
+  background: var(--crm-bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+a { color: var(--crm-blue); text-decoration: none; &:hover { text-decoration: underline; } }
+
+// ─── Layout shells ────────────────────────────────────────────
+.crm-shell {
+  display: grid;
+  grid-template-rows: var(--crm-topbar-h) 1fr;
+  grid-template-columns: var(--crm-sidebar-w) 1fr;
+  grid-template-areas:
+    "topbar topbar"
+    "sidebar main";
+  height: 100vh;
+  overflow: hidden;
+}
+
+.crm-topbar   { grid-area: topbar;  }
+.crm-sidebar  { grid-area: sidebar; overflow-y: auto; }
+.crm-main     { grid-area: main;    overflow-y: auto; }
+
+// ─── Page layout ─────────────────────────────────────────────
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--crm-border);
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--crm-text);
+  }
+
+  .page-header__actions { margin-left: auto; display: flex; gap: 8px; }
+}
+
+.page-content {
+  padding: 20px 24px;
+}
+
+// ─── Cards ───────────────────────────────────────────────────
+.crm-card {
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r-lg);
+  padding: 20px;
+  box-shadow: var(--crm-shadow-sm);
+}
+
+.crm-card--flat {
+  @extend .crm-card;
+  box-shadow: none;
+}
+
+// ─── Stat card (dashboard KPI tiles) ─────────────────────────
+.stat-card {
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r-lg);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--crm-r);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  &__value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--crm-text);
+    line-height: 1.1;
+  }
+
+  &__label {
+    font-size: 12px;
+    color: var(--crm-text-sec);
+    margin-top: 2px;
+  }
+
+  &__delta {
+    font-size: 11px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    &.up   { color: var(--crm-green);  }
+    &.down { color: var(--crm-red);    }
+  }
+}
+
+// ─── Data table ──────────────────────────────────────────────
+.crm-table-wrap {
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r-lg);
+  overflow: hidden;
+}
+
+.crm-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead tr {
+    background: #f6f8fa;
+    th {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--crm-text-sec);
+      text-align: left;
+      border-bottom: 1px solid var(--crm-border);
+      white-space: nowrap;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--crm-border-muted);
+    cursor: pointer;
+    transition: background .12s;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: #f6f8fa; }
+
+    td {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--crm-text);
+      vertical-align: middle;
+    }
+  }
+}
+
+// ─── Badges / status pills ────────────────────────────────────
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  &--blue   { background: var(--crm-blue-light);  color: var(--crm-blue-text); }
+  &--green  { background: var(--crm-green-bg);    color: var(--crm-green);     }
+  &--amber  { background: var(--crm-amber-bg);    color: var(--crm-amber);     }
+  &--red    { background: var(--crm-red-bg);      color: var(--crm-red);       }
+  &--purple { background: var(--crm-purple-bg);   color: var(--crm-purple);    }
+  &--orange { background: var(--crm-orange-bg);   color: var(--crm-orange);    }
+  &--gray   { background: #f1f3f5;                color: var(--crm-text-sec);  }
+}
+
+// ─── Score pill ───────────────────────────────────────────────
+.score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.hot  { background: #fff0f0; color: #cf2a2a; }
+  &.warm { background: #fff6e5; color: #9a6700; }
+  &.cold { background: #e8f4ff; color: #0550ae; }
+}
+
+// ─── Buttons ─────────────────────────────────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--crm-r);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--crm-font);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: .15s;
+  white-space: nowrap;
+
+  &--primary {
+    background: var(--crm-blue);
+    color: #fff;
+    border-color: var(--crm-blue);
+    &:hover { background: #1d4ed8; }
+  }
+
+  &--secondary {
+    background: var(--crm-surface);
+    color: var(--crm-text);
+    border-color: var(--crm-border);
+    &:hover { background: #f1f3f5; }
+  }
+
+  &--danger {
+    background: var(--crm-surface);
+    color: var(--crm-red);
+    border-color: var(--crm-border);
+    &:hover { background: var(--crm-red-bg); border-color: var(--crm-red); }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--crm-text-sec);
+    border-color: transparent;
+    &:hover { background: #f1f3f5; }
+  }
+
+  i { font-size: 15px; }
+}
+
+// ─── Search input ─────────────────────────────────────────────
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r);
+  padding: 6px 12px;
+  min-width: 260px;
+
+  i { color: var(--crm-text-muted); font-size: 15px; }
+
+  input {
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--crm-text);
+    background: transparent;
+    width: 100%;
+    font-family: var(--crm-font);
+    &::placeholder { color: var(--crm-text-muted); }
+  }
+
+  &:focus-within {
+    border-color: var(--crm-blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+  }
+}
+
+// ─── Kanban board ─────────────────────────────────────────────
+.kanban-board {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  height: calc(100vh - var(--crm-topbar-h) - 100px);
+  align-items: flex-start;
+}
+
+.kanban-col {
+  flex-shrink: 0;
+  width: 280px;
+  background: var(--crm-bg);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r-lg);
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+
+  &__header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--crm-border);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--crm-text);
+    flex-shrink: 0;
+
+    .count {
+      margin-left: auto;
+      background: var(--crm-border);
+      color: var(--crm-text-sec);
+      border-radius: 20px;
+      padding: 1px 7px;
+      font-size: 11px;
+    }
+
+    .amount {
+      font-size: 11px;
+      color: var(--crm-text-sec);
+      font-weight: 400;
+    }
+  }
+
+  &__cards {
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.kanban-card {
+  background: var(--crm-surface);
+  border: 1px solid var(--crm-border);
+  border-radius: var(--crm-r);
+  padding: 12px;
+  cursor: pointer;
+  transition: .12s;
+
+  &:hover {
+    border-color: var(--crm-blue);
+    box-shadow: var(--crm-shadow-sm);
+  }
+
+  &__title { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  &__meta  { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  &__amount { font-size: 14px; font-weight: 600; color: var(--crm-blue-text); }
+}
+
+// ─── Activity timeline ────────────────────────────────────────
+.timeline {
+  display: flex;
+  flex-direction: column;
+
+  &-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: var(--crm-border);
+    }
+
+    &:last-child::before { display: none; }
+
+    &__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    &__body {
+      flex: 1;
+      padding-top: 6px;
+    }
+
+    &__subject {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    &__meta {
+      font-size: 12px;
+      color: var(--crm-text-sec);
+    }
+  }
+}
+
+// ─── Empty state ─────────────────────────────────────────────
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  gap: 12px;
+
+  i { font-size: 48px; color: var(--crm-text-muted); }
+  h3 { font-size: 16px; font-weight: 600; color: var(--crm-text); }
+  p  { font-size: 13px; color: var(--crm-text-sec); max-width: 320px; }
+}
+
+// ─── Progress bar ─────────────────────────────────────────────
+.progress-bar {
+  height: 6px;
+  background: var(--crm-border);
+  border-radius: 4px;
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--crm-blue);
+    transition: width .3s ease;
+
+    &.high   { background: var(--crm-green);  }
+    &.medium { background: var(--crm-amber);  }
+    &.low    { background: var(--crm-red);    }
+  }
+}
+
+// ─── Avatar ──────────────────────────────────────────────────
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  text-transform: uppercase;
+  flex-shrink: 0;
+
+  &--sm  { width: 28px; height: 28px; font-size: 11px; }
+  &--md  { width: 36px; height: 36px; font-size: 13px; }
+  &--lg  { width: 48px; height: 48px; font-size: 18px; }
+}
+
+// ─── Divider ─────────────────────────────────────────────────
+.divider { border: none; border-top: 1px solid var(--crm-border); margin: 16px 0; }
+
+// ─── Utility ─────────────────────────────────────────────────
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gap-8    { display: flex; gap: 8px; }
+.gap-12   { display: flex; gap: 12px; }
+.align-center { align-items: center; }
+.text-muted   { color: var(--crm-text-sec); }
+.text-sm      { font-size: 12px; }
+
+// ─── Material overrides ───────────────────────────────────────
+.mat-mdc-dialog-container { --mdc-dialog-container-shape: 10px; }
+.mat-mdc-snack-bar-container { --mdc-snackbar-container-shape: 8px; }

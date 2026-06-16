@@ -1,0 +1,31 @@
+# Maven
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Environment
+.env
+*.env.local
+
+# JWT private key — NEVER commit
+src/main/resources/keys/jwt-private.pem
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.DS_Store
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Test artifacts
+surefire-reports/
+failsafe-reports/
+jacoco.exec
+coverage/

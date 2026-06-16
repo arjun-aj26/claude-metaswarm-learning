@@ -1,0 +1,936 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --nb:#0d1117;--nt:#c9d1d9;--na:#fff;
+  --bg:#f6f8fa;--sur:#fff;--bdr:#d0d7de;
+  --tx:#1f2328;--ts:#656d76;--tm:#848d97;
+  --bl:#0969da;--bll:#ddf4ff;--blt:#0550ae;
+  --gn:#1a7f37;--gnl:#dafbe1;--gnt:#116329;
+  --am:#9a6700;--aml:#fff8c5;--amt:#7d4e00;
+  --rd:#d1242f;--rdl:#ffebe9;--rdt:#a40e26;
+  --pu:#8250df;--pul:#fbefff;--put:#6639ba;
+  --te:#0f6e56;--tel:#e1f5ee;--tet:#085041;
+  --or:#bc4c00;--orl:#fff1e5;
+  --r:6px;--hh:52px
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;color:var(--tx);background:var(--bg)}
+.shell{display:grid;grid-template-rows:var(--hh) 1fr;min-height:760px}
+.tnav{background:var(--nb);display:flex;align-items:center;padding:0 16px;gap:0;height:var(--hh);border-bottom:1px solid #30363d}
+.nlogo{color:#fff;font-weight:600;font-size:15px;padding-right:12px;margin-right:12px;border-right:1px solid #30363d}
+.nlogo span{color:#388bfd}
+.ntabs{display:flex;align-items:stretch;height:100%}
+.ntab{color:var(--nt);font-size:13px;padding:0 14px;border:none;background:none;cursor:pointer;display:flex;align-items:center;gap:6px;border-bottom:2px solid transparent}
+.ntab:hover{color:var(--na)}
+.ntab.on{color:var(--na);border-bottom-color:#388bfd}
+.ntab i{font-size:15px}
+.nright{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-av{width:28px;height:28px;border-radius:50%;background:#388bfd;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff}
+.layout{display:grid;grid-template-columns:220px 1fr;height:calc(100vh - var(--hh));min-height:708px}
+.sb{background:var(--sur);border-right:1px solid var(--bdr);padding:14px 0;overflow-y:auto}
+.sblbl{font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:.6px;padding:6px 16px 2px}
+.sbi{display:flex;align-items:center;gap:8px;padding:7px 16px;cursor:pointer;font-size:13px;color:var(--ts);border:none;background:none;width:100%;text-align:left}
+.sbi:hover{background:var(--bg);color:var(--tx)}
+.sbi.on{background:var(--bll);color:var(--blt);font-weight:500}
+.sbi i{font-size:16px}
+.sbb{margin-left:auto;background:#e6edf3;color:var(--ts);border-radius:10px;padding:1px 7px;font-size:11px}
+.sbb.risk{background:var(--rdl);color:var(--rd)}
+.sdiv{border:none;border-top:1px solid var(--bdr);margin:6px 0}
+.cont{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.pg{display:none;flex-direction:column;height:100%}
+.pg.on{display:flex}
+.pgh{background:var(--sur);border-bottom:1px solid var(--bdr);padding:13px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.pgt{font-size:16px;font-weight:600}
+.pgs{font-size:12px;color:var(--ts);margin-top:1px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:1px solid;white-space:nowrap}
+.bp{background:var(--bl);color:#fff;border-color:var(--bl)}
+.bp:hover{background:#0860ca}
+.bs{background:var(--sur);color:var(--tx);border-color:var(--bdr)}
+.bs:hover{background:var(--bg)}
+.bd{background:var(--rdl);color:var(--rd);border-color:#ffb8b0}
+.bsm{padding:4px 10px;font-size:12px}
+.bi{padding:6px;width:30px;height:30px;justify-content:center}
+.mla{margin-left:auto}
+.tb{background:var(--sur);border-bottom:1px solid var(--bdr);padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.sbox{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--bdr);border-radius:var(--r);padding:5px 10px;flex:1;max-width:280px}
+.sbox i{color:var(--tm);font-size:15px}
+.sbox input{border:none;background:none;outline:none;font-size:13px;color:var(--tx);width:100%}
+.fc{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--bdr);background:var(--sur);color:var(--ts)}
+.fc:hover{border-color:#9198a1;color:var(--tx)}
+.fc.on{background:var(--bll);color:var(--blt);border-color:#79c0ff}
+.lw{flex:1;overflow-y:auto;padding:16px 20px}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500;white-space:nowrap}
+.b-cust{background:var(--gnl);color:var(--gnt)}
+.b-pros{background:var(--bll);color:var(--blt)}
+.b-part{background:var(--pul);color:var(--put)}
+.b-acti{background:var(--gnl);color:var(--gnt)}
+.b-inac{background:var(--bg);color:var(--ts)}
+.b-chur{background:var(--rdl);color:var(--rdt)}
+.b-high{background:var(--rdl);color:var(--rdt)}
+.b-med{background:var(--aml);color:var(--amt)}
+.b-low{background:var(--bg);color:var(--ts)}
+.b-new{background:var(--bll);color:var(--blt)}
+.b-eml{background:var(--gnl);color:var(--gnt)}
+.b-cal{background:var(--pul);color:var(--put)}
+.b-call{background:var(--tel);color:var(--tet)}
+.b-note{background:var(--aml);color:var(--amt)}
+.b-task{background:var(--orl);color:var(--or)}
+.b-done{background:var(--gnl);color:var(--gnt)}
+.b-pend{background:var(--aml);color:var(--amt)}
+.b-over{background:var(--rdl);color:var(--rdt)}
+.atbl{width:100%;border-collapse:collapse;background:var(--sur);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;table-layout:fixed}
+.atbl th{background:var(--bg);padding:9px 12px;text-align:left;font-size:12px;font-weight:600;color:var(--ts);border-bottom:1px solid var(--bdr);white-space:nowrap}
+.atbl td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.atbl tr:last-child td{border-bottom:none}
+.atbl tr:hover td{background:var(--bg);cursor:pointer}
+.av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0}
+.hbar{height:6px;border-radius:3px;background:#e6edf3;overflow:hidden}
+.hfill{height:100%;border-radius:3px}
+.pgn{display:flex;align-items:center;gap:6px;padding:11px 20px;background:var(--sur);border-top:1px solid var(--bdr);flex-shrink:0}
+.pgni{font-size:12px;color:var(--ts);margin-right:auto}
+.pb{width:26px;height:26px;border-radius:4px;border:1px solid var(--bdr);background:var(--sur);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ts)}
+.pb.on{background:var(--bl);color:#fff;border-color:var(--bl)}
+.statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 20px;background:var(--sur);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.sc{background:var(--bg);border-radius:8px;padding:11px;text-align:center}
+.sn{font-size:21px;font-weight:700;color:var(--tx);line-height:1.2}
+.sl{font-size:11px;color:var(--tm);margin-top:2px}
+.sd{font-size:11px;margin-top:2px}
+.du{color:var(--gn)}
+.dd{color:var(--rd)}
+.ov{position:absolute;inset:0;z-index:200;display:none}
+.ov.on{display:flex;align-items:flex-start;justify-content:flex-end}
+.ovb{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.drw{position:relative;z-index:201;width:660px;background:var(--sur);height:100%;overflow-y:auto;border-left:1px solid var(--bdr);display:flex;flex-direction:column}
+.drwh{padding:15px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;flex-shrink:0;background:var(--sur)}
+.drwt{font-size:15px;font-weight:600;flex:1}
+.drwb{padding:20px;flex:1}
+.drwf{padding:13px 20px;border-top:1px solid var(--bdr);display:flex;gap:8px;background:var(--sur);flex-shrink:0}
+.fg{margin-bottom:16px}
+.fl{font-size:12px;font-weight:600;color:var(--ts);margin-bottom:4px;display:block}
+.fi{width:100%;padding:7px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-size:13px;color:var(--tx);outline:none;background:var(--sur)}
+.fi:focus{border-color:var(--bl);box-shadow:0 0 0 3px rgba(9,105,218,.1)}
+.fsel{width:100%;padding:7px 10px;border:1px solid var(--bdr);border-radius:var(--r);font-size:13px;color:var(--tx);outline:none;background:var(--sur);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23656d76' stroke-width='2' d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.sec-div{border:none;border-top:1px solid var(--bdr);margin:16px 0}
+.stit{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.stit i{font-size:16px;color:var(--ts)}
+.ic{background:var(--bg);border-radius:6px;padding:11px}
+.icl{font-size:11px;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.icv{font-size:13px;color:var(--tx);font-weight:500}
+.ics{font-size:11px;color:var(--ts);margin-top:1px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.dtab{display:flex;border-bottom:1px solid var(--bdr);margin-bottom:18px}
+.dta{padding:8px 15px;font-size:13px;border:none;background:none;cursor:pointer;color:var(--ts);border-bottom:2px solid transparent;font-weight:500}
+.dta:hover{color:var(--tx)}
+.dta.on{color:var(--bl);border-bottom-color:var(--bl)}
+.dp{display:none}
+.dp.on{display:block}
+.tli{display:flex;gap:10px;margin-bottom:14px}
+.tlic{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.tlb{flex:1;background:var(--bg);border-radius:6px;padding:9px 11px}
+.tlh{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.tltt{font-size:13px;font-weight:500}
+.tltm{font-size:11px;color:var(--tm);margin-left:auto}
+.tld{font-size:12px;color:var(--ts)}
+.mo{display:none;position:absolute;inset:0;z-index:300;background:rgba(0,0,0,.5);align-items:center;justify-content:center}
+.mo.on{display:flex}
+.md{background:var(--sur);border-radius:10px;width:440px;max-width:95%;overflow:hidden}
+.mh{padding:15px 20px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px}
+.mt{font-size:15px;font-weight:600;flex:1}
+.mb{padding:20px}
+.mf{padding:13px 20px;border-top:1px solid var(--bdr);display:flex;gap:8px;justify-content:flex-end}
+.tst{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;display:flex;align-items:center;gap:7px;z-index:500;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+.tst.on{opacity:1}
+.tst i{color:#3fb950;font-size:15px}
+.kboard{display:flex;gap:12px;padding:16px 20px;overflow-x:auto;flex:1;align-items:flex-start}
+.kcol{background:var(--bg);border-radius:8px;min-width:200px;flex:1;display:flex;flex-direction:column;max-height:560px}
+.kch{padding:11px 13px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.kct{font-size:12px;font-weight:600;flex:1}
+.kcn{font-size:11px;color:var(--ts)}
+.kca{font-size:12px;font-weight:600;color:var(--ts)}
+.kcards{padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.kcard{background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:10px 11px;cursor:pointer}
+.kcard:hover{border-color:#9198a1}
+.kcname{font-size:12px;font-weight:600;margin-bottom:4px}
+.kcco{font-size:11px;color:var(--ts);margin-bottom:6px}
+.kcmt{display:flex;align-items:center;gap:6px;margin-top:6px}
+.kcamt{font-size:12px;font-weight:600;color:var(--tx)}
+.kcclose{font-size:11px;color:var(--ts);margin-left:auto}
+.prob{height:3px;border-radius:2px;margin-top:6px}
+.frow{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.fcard{background:var(--sur);border:1px solid var(--bdr);border-radius:8px;padding:14px 16px;cursor:pointer}
+.fcard:hover{border-color:#9198a1}
+.fcat{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fcatl{font-size:13px;font-weight:600}
+.fcatn{font-size:13px;font-weight:600}
+.fbar{height:5px;border-radius:3px;background:#e6edf3;margin-bottom:4px}
+.fbfill{height:100%;border-radius:3px}
+.fmeta{font-size:11px;color:var(--ts)}
+.omap{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 20px;flex:1;overflow-y:auto}
+.omcard{background:var(--sur);border:1px solid var(--bdr);border-radius:8px;overflow:hidden}
+.omch{padding:12px 14px;border-bottom:1px solid var(--bdr);background:var(--bg);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.omcb{padding:12px 14px}
+.orgchart{display:flex;flex-direction:column;align-items:center;gap:0;padding:12px 0}
+.orgnode{background:var(--sur);border:1px solid var(--bdr);border-radius:6px;padding:8px 14px;font-size:12px;text-align:center;min-width:120px;cursor:pointer}
+.orgnode:hover{border-color:var(--bl)}
+.orgnode.ceo{border-color:var(--bl);background:var(--bll)}
+.orgcon{width:1px;background:var(--bdr);height:14px;margin:0 auto}
+.orglevel{display:flex;gap:8px;align-items:flex-start;justify-content:center}
+.hnode{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bdr);border-radius:6px;margin-bottom:6px;cursor:pointer}
+.hnode:hover{background:var(--bg)}
+.hnode.sel{border-color:var(--bl);background:var(--bll)}
+.hna{font-size:12px;font-weight:600}
+.hns{font-size:11px;color:var(--ts)}
+.rel-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:12px}
+.rel-row:last-child{border-bottom:none}
+.cscore{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.csl{font-size:12px;color:var(--ts);min-width:120px}
+</style>
+
+<div class="shell" id="app">
+<nav class="tnav">
+  <div class="nlogo">⚡ <span>CRM</span></div>
+  <div class="ntabs">
+    <button class="ntab" onclick="goTab('leads')"><i class="ti ti-users"></i>Leads</button>
+    <button class="ntab on" id="tab-acct" onclick="goTab('accounts')"><i class="ti ti-building"></i>Accounts</button>
+    <button class="ntab" id="tab-opp" onclick="goTab('opp')"><i class="ti ti-chart-dots"></i>Pipeline</button>
+    <button class="ntab" id="tab-act" onclick="goTab('activity')"><i class="ti ti-activity"></i>Activities</button>
+    <button class="ntab"><i class="ti ti-presentation"></i>Reports</button>
+  </div>
+  <div class="nright">
+    <input style="background:#21262d;border:1px solid #30363d;border-radius:6px;color:#c9d1d9;padding:5px 10px;font-size:12px;width:170px;outline:none" placeholder="Search CRM…">
+    <div class="nav-av">JD</div>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sb" id="sidebar">
+  <div id="sb-accounts">
+    <div class="sblbl">Accounts</div>
+    <button class="sbi on" onclick="setSbi(this)"><i class="ti ti-building"></i>All Accounts<span class="sbb">2,418</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-users"></i>My Accounts<span class="sbb">34</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-heart-rate-monitor"></i>At-Risk<span class="sbb risk">18</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-crown"></i>Strategic<span class="sbb">47</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-plus-circle"></i>New This Month<span class="sbb">31</span></button>
+    <hr class="sdiv">
+    <div class="sblbl">Contacts</div>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-address-book"></i>All Contacts<span class="sbb">9,140</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-user-circle"></i>My Contacts<span class="sbb">182</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-crown"></i>Decision Makers<span class="sbb">634</span></button>
+    <hr class="sdiv">
+    <button class="sbi" onclick="showPg('new-account')"><i class="ti ti-plus-circle"></i>New Account</button>
+    <button class="sbi" onclick="showPg('new-account')"><i class="ti ti-user-plus"></i>New Contact</button>
+    <button class="sbi"><i class="ti ti-upload"></i>Import</button>
+  </div>
+  <div id="sb-opp" style="display:none">
+    <div class="sblbl">Pipeline</div>
+    <button class="sbi on" onclick="setSbi(this)"><i class="ti ti-layout-kanban"></i>Kanban Board</button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-list"></i>List View<span class="sbb">148</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-chart-bar"></i>Forecast</button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-user-circle"></i>My Deals<span class="sbb">22</span></button>
+    <hr class="sdiv">
+    <div class="sblbl">Pipelines</div>
+    <button class="sbi on" onclick="setSbi(this)"><i class="ti ti-briefcase"></i>Enterprise</button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-building"></i>Mid-Market</button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-users"></i>SMB</button>
+    <hr class="sdiv">
+    <button class="sbi" onclick="openOppCreate()"><i class="ti ti-plus-circle"></i>New Opportunity</button>
+  </div>
+  <div id="sb-act" style="display:none">
+    <div class="sblbl">Activities</div>
+    <button class="sbi on" onclick="setSbi(this)"><i class="ti ti-list"></i>All Activities</button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-user-circle"></i>My Activities<span class="sbb">24</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-clock-exclamation"></i>Overdue<span class="sbb risk">7</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-calendar"></i>Today<span class="sbb">5</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-calendar-week"></i>This Week<span class="sbb">18</span></button>
+    <hr class="sdiv">
+    <div class="sblbl">Type</div>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-mail"></i>Emails<span class="sbb">412</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-phone"></i>Calls<span class="sbb">289</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-calendar-event"></i>Meetings<span class="sbb">94</span></button>
+    <button class="sbi" onclick="setSbi(this)"><i class="ti ti-checkbox"></i>Tasks<span class="sbb">61</span></button>
+    <hr class="sdiv">
+    <button class="sbi" onclick="openActCreate()"><i class="ti ti-plus-circle"></i>Log Activity</button>
+    <button class="sbi" onclick="openActCreate()"><i class="ti ti-checkbox"></i>Create Task</button>
+  </div>
+</aside>
+
+<div class="cont">
+
+<div class="pg on" id="pg-accounts">
+  <div class="pgh">
+    <div><div class="pgt">Accounts</div><div class="pgs">2,418 accounts · 47 strategic</div></div>
+    <button class="btn bs bsm mla"><i class="ti ti-upload"></i>Import</button>
+    <button class="btn bp bsm" onclick="showPg('new-account')"><i class="ti ti-plus"></i>New Account</button>
+  </div>
+  <div class="statrow">
+    <div class="sc"><div class="sn">2,418</div><div class="sl">Total accounts</div><div class="sd du">↑ 8% this quarter</div></div>
+    <div class="sc"><div class="sn">$48.2M</div><div class="sl">Total ARR</div><div class="sd du">↑ 14% YoY</div></div>
+    <div class="sc"><div class="sn">73</div><div class="sl">Avg health score</div><div class="sd dd">↓ 2 pts this month</div></div>
+    <div class="sc"><div class="sn">18</div><div class="sl">At-risk accounts</div><div class="sd dd">↑ 3 from last week</div></div>
+  </div>
+  <div class="tb">
+    <div class="sbox"><i class="ti ti-search"></i><input placeholder="Search accounts, domains…"></div>
+    <button class="fc on"><i class="ti ti-circle-check" style="font-size:12px"></i>Customer</button>
+    <button class="fc"><i class="ti ti-building" style="font-size:12px"></i>Prospect</button>
+    <button class="fc"><i class="ti ti-alert-triangle" style="font-size:12px"></i>At-Risk</button>
+    <div class="mla" style="display:flex;gap:8px">
+      <select class="fsel" style="width:150px;padding:5px 28px 5px 8px;font-size:12px">
+        <option>Sort: ARR ↓</option><option>Sort: Health ↓</option><option>Sort: Name A-Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="lw">
+    <table class="atbl" id="acctTable">
+      <colgroup><col style="width:220px"><col style="width:100px"><col style="width:80px"><col style="width:90px"><col style="width:90px"><col style="width:100px"><col style="width:100px"></colgroup>
+      <thead><tr>
+        <th>Account</th><th>Type</th><th>Industry</th><th>ARR</th><th>Health</th><th>Churn Risk</th><th>Owner</th>
+      </tr></thead>
+      <tbody id="acctTbody"></tbody>
+    </table>
+  </div>
+  <div class="pgn"><div class="pgni">Showing 1–8 of 2,418 accounts</div>
+    <button class="pb" disabled><i class="ti ti-chevron-left"></i></button>
+    <button class="pb on">1</button><button class="pb">2</button><button class="pb">3</button><button class="pb">…</button><button class="pb">242</button>
+    <button class="pb"><i class="ti ti-chevron-right"></i></button>
+  </div>
+</div>
+
+<div class="pg" id="pg-acct-detail">
+  <div class="pgh">
+    <button class="btn bs bsm" onclick="showPg('accounts')"><i class="ti ti-arrow-left"></i>Accounts</button>
+    <div style="margin-left:4px"><div class="pgt" id="adName">Account Detail</div></div>
+    <div class="mla" style="display:flex;gap:8px">
+      <button class="btn bs bsm" onclick="openContactCreate()"><i class="ti ti-user-plus"></i>Add Contact</button>
+      <button class="btn bs bsm" onclick="openEditAcct()"><i class="ti ti-edit"></i>Edit</button>
+      <button class="btn bp bsm" onclick="openOppCreate()"><i class="ti ti-plus"></i>New Opportunity</button>
+    </div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:20px" id="adContent"></div>
+</div>
+
+<div class="pg" id="pg-new-account">
+  <div class="pgh">
+    <button class="btn bs bsm" onclick="showPg('accounts')"><i class="ti ti-arrow-left"></i>Back</button>
+    <div><div class="pgt">New Account</div></div>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:22px">
+    <div style="max-width:740px;margin:0 auto;background:var(--sur);border:1px solid var(--bdr);border-radius:8px;padding:22px">
+      <div class="stit"><i class="ti ti-building"></i>Company details</div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Account name <span style="color:var(--rd)">*</span></label><input class="fi" placeholder="Acme Corporation"></div>
+        <div class="fg"><label class="fl">Account type</label><select class="fsel"><option>Prospect</option><option>Customer</option><option>Partner</option></select></div>
+      </div>
+      <div class="g3">
+        <div class="fg"><label class="fl">Industry</label><select class="fsel"><option>SaaS / Software</option><option>Financial Services</option><option>Healthcare</option><option>Manufacturing</option></select></div>
+        <div class="fg"><label class="fl">Company size</label><select class="fsel"><option>51–200</option><option>201–500</option><option>501–2,000</option><option>2,001–10,000</option></select></div>
+        <div class="fg"><label class="fl">Annual revenue</label><input class="fi" placeholder="$5,000,000"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Website</label><input class="fi" placeholder="https://company.com"></div>
+        <div class="fg"><label class="fl">Parent account</label><input class="fi" placeholder="Search parent account…"></div>
+      </div>
+      <hr class="sec-div">
+      <div class="stit"><i class="ti ti-map-pin"></i>Billing address</div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Street</label><input class="fi" placeholder="123 Main St"></div>
+        <div class="fg"><label class="fl">City</label><input class="fi" placeholder="San Francisco"></div>
+      </div>
+      <div class="g3">
+        <div class="fg"><label class="fl">State</label><input class="fi" placeholder="CA"></div>
+        <div class="fg"><label class="fl">Postal code</label><input class="fi" placeholder="94102"></div>
+        <div class="fg"><label class="fl">Country</label><select class="fsel"><option>United States</option><option>United Kingdom</option><option>Germany</option><option>India</option></select></div>
+      </div>
+      <hr class="sec-div">
+      <div class="stit"><i class="ti ti-user"></i>Ownership</div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Account owner <span style="color:var(--rd)">*</span></label><select class="fsel"><option>James D. (me)</option><option>Priya Sharma</option><option>Marcus Lee</option></select></div>
+        <div class="fg"><label class="fl">Team</label><select class="fsel"><option>Enterprise East</option><option>Enterprise West</option><option>Mid-Market</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button class="btn bs" onclick="showPg('accounts')">Cancel</button>
+        <button class="btn bp" onclick="showToast('Account created');showPg('accounts')"><i class="ti ti-check"></i>Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-opp">
+  <div class="pgh">
+    <div><div class="pgt">Enterprise Sales Pipeline</div><div class="pgs">148 deals · $24.8M open pipeline</div></div>
+    <div class="mla" style="display:flex;gap:8px;align-items:center">
+      <button class="btn bs bsm" id="vKan" onclick="setOppView('kanban')"><i class="ti ti-layout-kanban"></i>Kanban</button>
+      <button class="btn bs bsm" id="vForecast" onclick="setOppView('forecast')"><i class="ti ti-chart-bar"></i>Forecast</button>
+      <button class="btn bs bsm" id="vList" onclick="setOppView('list')"><i class="ti ti-list"></i>List</button>
+      <button class="btn bp bsm" onclick="openOppCreate()"><i class="ti ti-plus"></i>New Deal</button>
+    </div>
+  </div>
+  <div class="tb">
+    <div class="sbox"><i class="ti ti-search"></i><input placeholder="Search deals…"></div>
+    <button class="fc on"><i class="ti ti-briefcase" style="font-size:12px"></i>Enterprise</button>
+    <button class="fc"><i class="ti ti-user-circle" style="font-size:12px"></i>My Deals</button>
+    <button class="fc"><i class="ti ti-calendar" style="font-size:12px"></i>Closing This Q</button>
+    <div class="mla">
+      <select class="fsel" style="width:160px;padding:5px 28px 5px 8px;font-size:12px">
+        <option>Period: This Quarter</option><option>Period: Next Quarter</option><option>Period: This Year</option>
+      </select>
+    </div>
+  </div>
+  <div id="opp-kanban" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div class="kboard" id="kanbanBoard"></div>
+  </div>
+  <div id="opp-forecast" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+    <div style="flex:1;overflow-y:auto;padding:16px 20px">
+      <div class="statrow" style="border:none;padding:0 0 14px">
+        <div class="sc"><div class="sn">$24.8M</div><div class="sl">Total open pipeline</div></div>
+        <div class="sc"><div class="sn">$8.2M</div><div class="sl">Commit</div><div class="sd du">High confidence</div></div>
+        <div class="sc"><div class="sn">$14.1M</div><div class="sl">Best case</div></div>
+        <div class="sc"><div class="sn">$5.4M</div><div class="sl">Weighted forecast</div></div>
+      </div>
+      <div class="frow" id="forecastRows"></div>
+    </div>
+  </div>
+  <div id="opp-list" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+    <div class="lw">
+      <table class="atbl">
+        <colgroup><col style="width:200px"><col style="width:130px"><col style="width:90px"><col style="width:90px"><col style="width:80px"><col style="width:100px"><col style="width:80px"></colgroup>
+        <thead><tr><th>Opportunity</th><th>Account</th><th>Stage</th><th>Amount</th><th>Close</th><th>Owner</th><th>Health</th></tr></thead>
+        <tbody id="oppListTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="pg" id="pg-activity">
+  <div class="pgh">
+    <div><div class="pgt">Activities</div><div class="pgs">All activities across your accounts and contacts</div></div>
+    <div class="mla" style="display:flex;gap:8px">
+      <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-phone"></i>Log Call</button>
+      <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-mail"></i>Send Email</button>
+      <button class="btn bp bsm" onclick="openActCreate()"><i class="ti ti-plus"></i>Log Activity</button>
+    </div>
+  </div>
+  <div class="statrow">
+    <div class="sc"><div class="sn">1,247</div><div class="sl">Total this month</div><div class="sd du">↑ 18%</div></div>
+    <div class="sc"><div class="sn">289</div><div class="sl">Calls logged</div><div class="sd du">↑ 22%</div></div>
+    <div class="sc"><div class="sn">412</div><div class="sl">Emails sent</div><div class="sd">—</div></div>
+    <div class="sc"><div class="sn">7</div><div class="sl">Overdue tasks</div><div class="sd dd">Needs attention</div></div>
+  </div>
+  <div class="tb">
+    <div class="sbox"><i class="ti ti-search"></i><input placeholder="Search activities…"></div>
+    <button class="fc on"><i class="ti ti-layout-list" style="font-size:12px"></i>All</button>
+    <button class="fc" onclick="filterActs('EMAIL',this)"><i class="ti ti-mail" style="font-size:12px"></i>Email</button>
+    <button class="fc" onclick="filterActs('CALL',this)"><i class="ti ti-phone" style="font-size:12px"></i>Call</button>
+    <button class="fc" onclick="filterActs('MEETING',this)"><i class="ti ti-calendar-event" style="font-size:12px"></i>Meeting</button>
+    <button class="fc" onclick="filterActs('TASK',this)"><i class="ti ti-checkbox" style="font-size:12px"></i>Task</button>
+    <div class="mla">
+      <select class="fsel" style="width:150px;padding:5px 28px 5px 8px;font-size:12px">
+        <option>All time</option><option>Today</option><option>This week</option><option>This month</option>
+      </select>
+    </div>
+  </div>
+  <div class="lw">
+    <table class="atbl" id="actTable">
+      <colgroup><col style="width:90px"><col style="width:200px"><col style="width:130px"><col style="width:120px"><col style="width:80px"><col style="width:100px"><col style="width:80px"></colgroup>
+      <thead><tr><th>Type</th><th>Subject</th><th>Related To</th><th>Date & Time</th><th>Duration</th><th>Owner</th><th>Status</th></tr></thead>
+      <tbody id="actTbody"></tbody>
+    </table>
+  </div>
+  <div class="pgn"><div class="pgni">Showing 1–10 of 1,247 activities</div>
+    <button class="pb" disabled><i class="ti ti-chevron-left"></i></button>
+    <button class="pb on">1</button><button class="pb">2</button><button class="pb">3</button>
+    <button class="pb"><i class="ti ti-chevron-right"></i></button>
+  </div>
+</div>
+
+<div class="ov" id="drawerOv">
+  <div class="ovb" onclick="closeDrawer()"></div>
+  <div class="drw">
+    <div class="drwh"><div class="drwt" id="drwTitle">Detail</div><button class="btn bi bs" onclick="closeDrawer()" style="margin-left:auto"><i class="ti ti-x"></i></button></div>
+    <div class="drwb" id="drwBody"></div>
+    <div class="drwf" id="drwFoot">
+      <button class="btn bs" onclick="closeDrawer()">Close</button>
+      <button class="btn bp" onclick="closeDrawer();showToast('Opened full record')"><i class="ti ti-external-link"></i>Open Full Record</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="oppCreateMo">
+  <div class="md" style="width:520px">
+    <div class="mh"><i class="ti ti-chart-dots" style="color:var(--bl);font-size:18px"></i><div class="mt">New Opportunity</div><button class="btn bi bs" onclick="closeModals()"><i class="ti ti-x"></i></button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Opportunity name <span style="color:var(--rd)">*</span></label><input class="fi" placeholder="Acme Corp — Enterprise Platform"></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Account <span style="color:var(--rd)">*</span></label><input class="fi" placeholder="Search account…"></div>
+        <div class="fg"><label class="fl">Primary contact</label><input class="fi" placeholder="Search contact…"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Pipeline</label><select class="fsel"><option>Enterprise Sales Pipeline</option><option>Mid-Market</option></select></div>
+        <div class="fg"><label class="fl">Stage</label><select class="fsel"><option>Qualification</option><option>Discovery</option><option>Proposal</option></select></div>
+      </div>
+      <div class="g3">
+        <div class="fg"><label class="fl">Amount</label><input class="fi" placeholder="250,000"></div>
+        <div class="fg"><label class="fl">Currency</label><select class="fsel"><option>USD</option><option>EUR</option><option>GBP</option></select></div>
+        <div class="fg"><label class="fl">Close date <span style="color:var(--rd)">*</span></label><input class="fi" type="date" value="2026-09-30"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Deal type</label><select class="fsel"><option>New Business</option><option>Upsell</option><option>Renewal</option></select></div>
+        <div class="fg"><label class="fl">Owner</label><select class="fsel"><option>James D. (me)</option><option>Priya Sharma</option><option>Marcus Lee</option></select></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="closeModals()">Cancel</button><button class="btn bp" onclick="showToast('Opportunity created!');closeModals()"><i class="ti ti-check"></i>Create Opportunity</button></div>
+  </div>
+</div>
+
+<div class="mo" id="actCreateMo">
+  <div class="md" style="width:500px">
+    <div class="mh"><i class="ti ti-activity" style="color:var(--bl);font-size:18px"></i><div class="mt">Log Activity</div><button class="btn bi bs" onclick="closeModals()"><i class="ti ti-x"></i></button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Activity type <span style="color:var(--rd)">*</span></label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn bs bsm on" id="at-call" onclick="selActType('call',this)"><i class="ti ti-phone"></i>Call</button>
+          <button class="btn bs bsm" id="at-email" onclick="selActType('email',this)"><i class="ti ti-mail"></i>Email</button>
+          <button class="btn bs bsm" id="at-meet" onclick="selActType('meeting',this)"><i class="ti ti-calendar-event"></i>Meeting</button>
+          <button class="btn bs bsm" id="at-note" onclick="selActType('note',this)"><i class="ti ti-notes"></i>Note</button>
+          <button class="btn bs bsm" id="at-task" onclick="selActType('task',this)"><i class="ti ti-checkbox"></i>Task</button>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Subject</label><input class="fi" placeholder="e.g. Discovery call with VP Engineering"></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Related to</label><input class="fi" placeholder="Account / Contact / Lead…"></div>
+        <div class="fg"><label class="fl">Date & time</label><input class="fi" type="datetime-local" value="2026-06-12T10:00"></div>
+      </div>
+      <div class="fg" id="actDurField"><label class="fl">Duration (minutes)</label><input class="fi" type="number" placeholder="30"></div>
+      <div class="fg"><label class="fl">Notes</label><textarea class="fi" rows="2" placeholder="Key points, outcomes, next steps…"></textarea></div>
+      <div class="fg" id="actDueField" style="display:none"><label class="fl">Due date <span style="color:var(--rd)">*</span></label><input class="fi" type="date" value="2026-06-15"></div>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="closeModals()">Cancel</button><button class="btn bp" onclick="showToast('Activity logged!');closeModals()"><i class="ti ti-check"></i>Log Activity</button></div>
+  </div>
+</div>
+
+<div class="mo" id="contactCreateMo">
+  <div class="md" style="width:480px">
+    <div class="mh"><i class="ti ti-user-plus" style="color:var(--bl);font-size:18px"></i><div class="mt">Add Contact</div><button class="btn bi bs" onclick="closeModals()"><i class="ti ti-x"></i></button></div>
+    <div class="mb">
+      <div class="g2">
+        <div class="fg"><label class="fl">First name <span style="color:var(--rd)">*</span></label><input class="fi" placeholder="First name"></div>
+        <div class="fg"><label class="fl">Last name <span style="color:var(--rd)">*</span></label><input class="fi" placeholder="Last name"></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" placeholder="email@company.com" type="email"></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Job title</label><input class="fi" placeholder="VP of Engineering"></div>
+        <div class="fg"><label class="fl">Department</label><input class="fi" placeholder="Engineering"></div>
+      </div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Seniority</label><select class="fsel"><option>Director</option><option>VP</option><option>C-Suite</option><option>Manager</option></select></div>
+        <div class="fg"><label class="fl">Role in deal</label><select class="fsel"><option>Technical Buyer</option><option>Economic Buyer</option><option>Champion</option></select></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="closeModals()">Cancel</button><button class="btn bp" onclick="showToast('Contact added!');closeModals()"><i class="ti ti-check"></i>Add Contact</button></div>
+  </div>
+</div>
+
+<div class="mo" id="editAcctMo">
+  <div class="md">
+    <div class="mh"><i class="ti ti-edit" style="color:var(--bl);font-size:18px"></i><div class="mt">Edit Account</div><button class="btn bi bs" onclick="closeModals()"><i class="ti ti-x"></i></button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Account name</label><input class="fi" id="editAcctName"></div>
+      <div class="g2">
+        <div class="fg"><label class="fl">Status</label><select class="fsel"><option>Active</option><option>Inactive</option><option>Churned</option></select></div>
+        <div class="fg"><label class="fl">Health score</label><input class="fi" type="number" min="0" max="100" id="editAcctHealth"></div>
+      </div>
+      <div class="fg"><label class="fl">ARR ($)</label><input class="fi" id="editAcctArr"></div>
+    </div>
+    <div class="mf"><button class="btn bs" onclick="closeModals()">Cancel</button><button class="btn bp" onclick="showToast('Account updated');closeModals()"><i class="ti ti-check"></i>Save Changes</button></div>
+  </div>
+</div>
+
+<div class="tst" id="toast"><i class="ti ti-circle-check"></i><span id="toastMsg">Done</span></div>
+</div>
+</div>
+</div>
+
+<script>
+const avColors=['#0969da','#1a7f37','#9a6700','#8250df','#d1242f','#0f6e56'];
+const avC=(s)=>avColors[s.charCodeAt(0)%avColors.length];
+const fmt=(n)=>n>=1000000?'$'+(n/1000000).toFixed(1)+'M':n>=1000?'$'+(n/1000).toFixed(0)+'K':'$'+n;
+const scoreColor=(s)=>s>=80?'var(--gn)':s>=60?'var(--am)':'var(--rd)';
+
+const accounts=[
+  {id:'A001',name:'Stellaris AI Technologies',domain:'stellarisai.io',type:'CUSTOMER',industry:'SaaS',employees:'501–2K',arr:2400000,health:88,churn:12,owner:'PS',ownerName:'Priya Sharma',contacts:14,openOpps:3,pipeline:820000,lastActivity:'2h ago'},
+  {id:'A002',name:'Nordvault Capital Group',domain:'nordvault.com',type:'CUSTOMER',industry:'Finance',employees:'2K–10K',arr:1850000,health:71,churn:34,owner:'ML',ownerName:'Marcus Lee',contacts:8,openOpps:2,pipeline:420000,lastActivity:'Yesterday'},
+  {id:'A003',name:'HealthSync Laboratories',domain:'healthsync.io',type:'PROSPECT',industry:'Healthcare',employees:'201–500',arr:0,health:55,churn:0,owner:'JD',ownerName:'James D.',contacts:5,openOpps:1,pipeline:185000,lastActivity:'3 days ago'},
+  {id:'A004',name:'EuroLogistics GmbH',domain:'eurologistics.de',type:'CUSTOMER',industry:'Logistics',employees:'2K–10K',arr:3200000,health:92,churn:8,owner:'FH',ownerName:'Fatima Hassan',contacts:22,openOpps:4,pipeline:1100000,lastActivity:'Today'},
+  {id:'A005',name:'TerraBank Nigeria',domain:'terrabank.ng',type:'CUSTOMER',industry:'Finance',employees:'501–2K',arr:980000,health:44,churn:72,owner:'DK',ownerName:'Daniel Kim',contacts:6,openOpps:1,pipeline:250000,lastActivity:'1 week ago'},
+  {id:'A006',name:'AutoDrive Systems Ltd',domain:'autodrive.jp',type:'PROSPECT',industry:'Automotive',employees:'201–500',arr:0,health:61,churn:0,owner:'EV',ownerName:'Elena Volkov',contacts:3,openOpps:2,pipeline:340000,lastActivity:'4 days ago'},
+  {id:'A007',name:'CleanEnergy Africa',domain:'cleanenergy.gh',type:'PARTNER',industry:'Energy',employees:'51–200',arr:480000,health:78,churn:22,owner:'FH',ownerName:'Fatima Hassan',contacts:4,openOpps:1,pipeline:160000,lastActivity:'2 days ago'},
+  {id:'A008',name:'SkyPharma Biotech',domain:'skypharma.cn',type:'PROSPECT',industry:'Pharma',employees:'501–2K',arr:0,health:38,churn:0,owner:'ML',ownerName:'Marcus Lee',contacts:2,openOpps:0,pipeline:0,lastActivity:'2 weeks ago'},
+];
+const contacts={
+  'A001':[
+    {id:'C001',first:'Aiko',last:'Tanaka',title:'Head of Infrastructure',dept:'Engineering',email:'a.tanaka@stellarisai.io',seniority:'Director',role:'Technical Buyer',engScore:84,lastAct:'2h ago'},
+    {id:'C002',first:'Kenji',last:'Mori',title:'CTO',dept:'Executive',email:'k.mori@stellarisai.io',seniority:'C-Suite',role:'Economic Buyer',engScore:91,lastAct:'Yesterday'},
+    {id:'C003',first:'Yui',last:'Nakamura',title:'Sr. DevOps Engineer',dept:'Engineering',email:'y.nakamura@stellarisai.io',seniority:'IC',role:'End User',engScore:55,lastAct:'1 week ago'},
+  ],
+  'A002':[
+    {id:'C004',first:'Marcus',last:'Weber',title:'CTO',dept:'Executive',email:'m.weber@nordvault.com',seniority:'C-Suite',role:'Economic Buyer',engScore:74,lastAct:'Yesterday'},
+    {id:'C005',first:'Lena',last:'Bauer',title:'VP Engineering',dept:'Engineering',email:'l.bauer@nordvault.com',seniority:'VP',role:'Technical Buyer',engScore:68,lastAct:'3 days ago'},
+  ]
+};
+const opps=[
+  {id:'O001',name:'Enterprise Platform — FY26',account:'Stellaris AI',stage:'Proposal',stageIdx:3,amount:185000,prob:65,close:'Sep 30',owner:'PS',health:82,fc:'COMMIT'},
+  {id:'O002',name:'Security Suite Expansion',account:'Nordvault Capital',stage:'Qualification',stageIdx:0,amount:420000,prob:20,close:'Dec 31',owner:'ML',health:61,fc:'PIPELINE'},
+  {id:'O003',name:'Cloud Migration Package',account:'EuroLogistics',stage:'Discovery',stageIdx:1,amount:340000,prob:40,close:'Aug 15',owner:'FH',health:88,fc:'BEST_CASE'},
+  {id:'O004',name:'AI Analytics Add-on',account:'Stellaris AI',stage:'Negotiation',stageIdx:4,amount:95000,prob:80,close:'Jun 30',owner:'PS',health:90,fc:'COMMIT'},
+  {id:'O005',name:'Compliance Module',account:'TerraBank',stage:'Proposal',stageIdx:3,amount:250000,prob:55,close:'Oct 15',owner:'DK',health:49,fc:'PIPELINE'},
+  {id:'O006',name:'Digital Transformation',account:'AutoDrive Systems',stage:'Discovery',stageIdx:1,amount:180000,prob:35,close:'Nov 30',owner:'EV',health:65,fc:'BEST_CASE'},
+  {id:'O007',name:'Starter Pack Onboarding',account:'CleanEnergy Africa',stage:'Closed Won',stageIdx:5,amount:48000,prob:100,close:'Jun 01',owner:'FH',health:100,fc:'CLOSED'},
+  {id:'O008',name:'Enterprise Renewal FY27',account:'EuroLogistics',stage:'Qualification',stageIdx:0,amount:320000,prob:30,close:'Dec 31',owner:'FH',health:77,fc:'PIPELINE'},
+];
+const activities=[
+  {id:'V001',type:'CALL',subject:'Discovery call — infrastructure pain points',related:'Aiko Tanaka / Stellaris AI',date:'Jun 12, 10:30',duration:'28 min',owner:'PS',status:'DONE',sentiment:'POSITIVE'},
+  {id:'V002',type:'EMAIL',subject:'Sent: Q3 pricing proposal and ROI analysis',related:'Kenji Mori / Stellaris AI',date:'Jun 12, 09:15',duration:'—',owner:'PS',status:'DONE',sentiment:'—'},
+  {id:'V003',type:'MEETING',subject:'EBR — Quarterly business review',related:'Marcus Weber / Nordvault',date:'Jun 11, 14:00',duration:'60 min',owner:'ML',status:'DONE',sentiment:'NEUTRAL'},
+  {id:'V004',type:'TASK',subject:'Follow up on security questionnaire',related:'Lena Bauer / Nordvault',date:'Jun 13, 09:00',duration:'—',owner:'ML',status:'PENDING',sentiment:'—'},
+  {id:'V005',type:'EMAIL',subject:'Re: Cloud migration timeline — action items',related:'EuroLogistics GmbH',date:'Jun 11, 11:22',duration:'—',owner:'FH',status:'DONE',sentiment:'—'},
+  {id:'V006',type:'CALL',subject:'Intro call — digital transformation scope',related:'AutoDrive Systems',date:'Jun 10, 15:00',duration:'42 min',owner:'EV',status:'DONE',sentiment:'POSITIVE'},
+  {id:'V007',type:'TASK',subject:'Send compliance audit checklist',related:'TerraBank Nigeria',date:'Jun 10, EOD',duration:'—',owner:'DK',status:'OVERDUE',sentiment:'—'},
+  {id:'V008',type:'MEETING',subject:'Contract sign-off — kick-off call',related:'CleanEnergy Africa',date:'Jun 09, 13:00',duration:'30 min',owner:'FH',status:'DONE',sentiment:'POSITIVE'},
+  {id:'V009',type:'NOTE',subject:'Internal: budget confirmed by CFO for Q3',related:'Stellaris AI Technologies',date:'Jun 09, 09:45',duration:'—',owner:'PS',status:'DONE',sentiment:'—'},
+  {id:'V010',type:'EMAIL',subject:'Cold outreach — SkyPharma IT leadership',related:'SkyPharma Biotech',date:'Jun 08, 08:30',duration:'—',owner:'ML',status:'DONE',sentiment:'—'},
+];
+const stages=['Qualification','Discovery','Proposal','Negotiation','Closed Won','Closed Lost'];
+const stageColors=['#ddf4ff','#fff8c5','#fbefff','#fff1e5','#dafbe1','#ffebe9'];
+const stageTxtColors=['#0550ae','#7d4e00','#6639ba','#bc4c00','#116329','#a40e26'];
+
+let currentAcct=null;
+
+function goTab(t){
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('on'));
+  ['sb-accounts','sb-opp','sb-act'].forEach(s=>{document.getElementById(s).style.display='none'});
+  if(t==='accounts'){document.getElementById('tab-acct').classList.add('on');document.getElementById('sb-accounts').style.display='block';showPg('accounts')}
+  else if(t==='opp'){document.getElementById('tab-opp').classList.add('on');document.getElementById('sb-opp').style.display='block';showPg('opp')}
+  else if(t==='activity'){document.getElementById('tab-act').classList.add('on');document.getElementById('sb-act').style.display='block';showPg('activity')}
+  else if(t==='leads'){showToast('Switching to Leads module…')}
+}
+function showPg(id){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));const el=document.getElementById('pg-'+id);if(el)el.classList.add('on')}
+function setSbi(el){el.closest('.sb').querySelectorAll('.sbi').forEach(i=>i.classList.remove('on'));el.classList.add('on')}
+function closeDrawer(){document.getElementById('drawerOv').classList.remove('on')}
+function closeModals(){document.querySelectorAll('.mo').forEach(m=>m.classList.remove('on'))}
+function openOppCreate(){document.getElementById('oppCreateMo').classList.add('on')}
+function openActCreate(){document.getElementById('actCreateMo').classList.add('on')}
+function openContactCreate(){document.getElementById('contactCreateMo').classList.add('on')}
+function openEditAcct(){
+  if(currentAcct){document.getElementById('editAcctName').value=currentAcct.name;document.getElementById('editAcctHealth').value=currentAcct.health;document.getElementById('editAcctArr').value=currentAcct.arr}
+  document.getElementById('editAcctMo').classList.add('on');
+}
+let toastT;
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toastMsg').textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3000)}
+
+function renderAccounts(data){
+  document.getElementById('acctTbody').innerHTML=data.map(a=>{
+    const av=a.owner;const avc=avC(av);
+    const typeClass=a.type==='CUSTOMER'?'b-cust':a.type==='PARTNER'?'b-part':'b-pros';
+    return `<tr onclick="openAcctDetail('${a.id}')">
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:${avc}20;color:${avc}">${a.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div><div><div style="font-weight:500;font-size:13px">${a.name}</div><div style="font-size:11px;color:var(--tm)">${a.domain}</div></div></div></td>
+      <td><span class="bdg ${typeClass}">${a.type}</span></td>
+      <td style="font-size:12px">${a.industry}</td>
+      <td style="font-weight:600;font-size:13px">${a.arr?fmt(a.arr):'—'}</td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="hbar" style="width:52px"><div class="hfill" style="width:${a.health}%;background:${scoreColor(a.health)}"></div></div><span style="font-size:11px;font-weight:600;color:${scoreColor(a.health)}">${a.health}</span></div></td>
+      <td><span class="bdg ${a.churn>60?'b-high':a.churn>30?'b-med':'b-low'}">${a.churn>60?'High':a.churn>30?'Medium':'Low'} (${a.churn})</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="av" style="width:22px;height:22px;background:${avc}20;color:${avc};font-size:9px">${av}</div><span style="font-size:12px">${a.ownerName}</span></div></td>
+    </tr>`;
+  }).join('');
+}
+
+function openAcctDetail(id){
+  currentAcct=accounts.find(a=>a.id===id);
+  if(!currentAcct)return;
+  document.getElementById('adName').textContent=currentAcct.name;
+  renderAcctDetail(currentAcct);
+  showPg('acct-detail');
+}
+function renderAcctDetail(a){
+  const avc=avC(a.owner);
+  const typeClass=a.type==='CUSTOMER'?'b-cust':a.type==='PARTNER'?'b-part':'b-pros';
+  const accts=contacts[a.id]||[];
+  const acctOpps=opps.filter(o=>o.account.includes(a.name.split(' ')[0]));
+  const acctActs=activities.filter(v=>v.related.includes(a.name.split(' ')[0])||v.related.includes(a.name.split(' ')[1]||'NOPE'));
+  document.getElementById('adContent').innerHTML=`
+  <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:18px;margin-bottom:20px">
+    <div style="display:flex;align-items:flex-start;gap:16px">
+      <div style="width:54px;height:54px;border-radius:50%;background:${avc}20;color:${avc};display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0">${a.name.split(' ').slice(0,2).map(w=>w[0]).join('')}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <div style="font-size:19px;font-weight:600">${a.name}</div>
+          <span class="bdg ${typeClass}">${a.type}</span>
+        </div>
+        <div style="font-size:12px;color:var(--ts);display:flex;gap:14px;flex-wrap:wrap">
+          <span><i class="ti ti-globe" style="font-size:13px;vertical-align:-2px"></i> ${a.domain}</span>
+          <span><i class="ti ti-users" style="font-size:13px;vertical-align:-2px"></i> ${a.employees} employees</span>
+          <span><i class="ti ti-building-community" style="font-size:13px;vertical-align:-2px"></i> ${a.industry}</span>
+          <span><i class="ti ti-clock" style="font-size:13px;vertical-align:-2px"></i> Last activity: ${a.lastActivity}</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;flex-shrink:0">
+        <div style="text-align:center"><div style="font-size:18px;font-weight:700;color:${scoreColor(a.health)}">${a.health}</div><div style="font-size:10px;color:var(--tm)">Health</div></div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:700">${a.contacts}</div><div style="font-size:10px;color:var(--tm)">Contacts</div></div>
+        <div style="text-align:center"><div style="font-size:18px;font-weight:700;color:var(--bl)">${a.arr?fmt(a.arr):'—'}</div><div style="font-size:10px;color:var(--tm)">ARR</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dtab">
+    <button class="dta on" onclick="swDT(this,'ov')">Overview</button>
+    <button class="dta" onclick="swDT(this,'contacts')">Contacts (${accts.length||a.contacts})</button>
+    <button class="dta" onclick="swDT(this,'opps')">Opportunities (${acctOpps.length||a.openOpps})</button>
+    <button class="dta" onclick="swDT(this,'timeline')">Activity Timeline</button>
+    <button class="dta" onclick="swDT(this,'orgchart')">Org Chart</button>
+  </div>
+  <div class="dp on" id="dp-ov">
+    <div class="ig">
+      <div class="ic"><div class="icl">ARR</div><div class="icv">${a.arr?fmt(a.arr):'Not a customer'}</div><div class="ics">Open pipeline: ${fmt(a.pipeline)}</div></div>
+      <div class="ic"><div class="icl">Health score</div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="hbar" style="flex:1"><div class="hfill" style="width:${a.health}%;background:${scoreColor(a.health)}"></div></div><span style="font-size:13px;font-weight:600;color:${scoreColor(a.health)}">${a.health}/100</span></div></div>
+      <div class="ic"><div class="icl">Churn risk</div><div class="icv" style="color:${a.churn>60?'var(--rd)':a.churn>30?'var(--am)':'var(--gn)'}">${a.churn>60?'High':a.churn>30?'Medium':'Low'} (${a.churn}%)</div></div>
+      <div class="ic"><div class="icl">Owner</div><div class="icv">${a.ownerName}</div><div class="ics">Team: Enterprise East</div></div>
+      <div class="ic"><div class="icl">Open opportunities</div><div class="icv">${a.openOpps} deals</div><div class="ics">Pipeline: ${fmt(a.pipeline)}</div></div>
+      <div class="ic"><div class="icl">Last activity</div><div class="icv">${a.lastActivity}</div><div class="ics">${a.contacts} contacts engaged</div></div>
+    </div>
+    <div style="margin-top:4px"><div style="font-size:12px;font-weight:600;color:var(--tm);margin-bottom:8px">ACCOUNT HEALTH SIGNALS</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      ${[['Product usage',78],['Support tickets (low=good)',a.churn>50?30:70],['Stakeholder engagement',a.health],['Contract renewal probability',a.arr?75:0]].map(([l,v])=>`
+      <div class="cscore"><span class="csl">${l}</span><div class="hbar" style="flex:1;height:5px"><div class="hfill" style="width:${v}%;background:${scoreColor(v)}"></div></div><span style="font-size:11px;font-weight:600;color:${scoreColor(v)};min-width:30px;text-align:right">${v}%</span></div>`).join('')}
+    </div></div>
+  </div>
+  <div class="dp" id="dp-contacts">
+    ${accts.length?accts.map(c=>{const cc=avC(c.first);return`
+    <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #f0f0f0;cursor:pointer" onclick="openContactDrawer('${c.id}','${a.id}')">
+      <div class="av" style="width:34px;height:34px;background:${cc}20;color:${cc};font-size:12px">${c.first[0]}${c.last[0]}</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">${c.first} ${c.last}</div><div style="font-size:11px;color:var(--ts)">${c.title} · ${c.dept}</div></div>
+      <span class="bdg b-new" style="margin-right:4px">${c.seniority}</span>
+      <span class="bdg b-part">${c.role}</span>
+      <div style="text-align:right;min-width:80px"><div style="font-size:11px;color:var(--tm)">Engagement</div><div style="font-size:12px;font-weight:600;color:${scoreColor(c.engScore)}">${c.engScore}/100</div></div>
+    </div>`}).join(''):`<div style="text-align:center;padding:30px;color:var(--ts)"><i class="ti ti-user-off" style="font-size:28px;display:block;margin-bottom:8px"></i>No contacts yet<br><button class="btn bp bsm" style="margin-top:10px" onclick="openContactCreate()"><i class="ti ti-plus"></i>Add Contact</button></div>`}
+    <button class="btn bs bsm" style="margin-top:12px" onclick="openContactCreate()"><i class="ti ti-user-plus"></i>Add contact</button>
+  </div>
+  <div class="dp" id="dp-opps">
+    ${acctOpps.length?acctOpps.map(o=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f0f0;cursor:pointer" onclick="openOppDrawer('${o.id}')">
+      <div style="flex:1"><div style="font-size:13px;font-weight:500">${o.name}</div><div style="font-size:11px;color:var(--ts)">Close: ${o.close} · Owner: ${o.owner}</div></div>
+      <span class="bdg" style="background:${stageColors[o.stageIdx]};color:${stageTxtColors[o.stageIdx]}">${o.stage}</span>
+      <div style="text-align:right;min-width:80px"><div style="font-size:13px;font-weight:600">${fmt(o.amount)}</div><div style="font-size:11px;color:var(--ts)">${o.prob}% prob</div></div>
+    </div>`).join(''):`<div style="text-align:center;padding:30px;color:var(--ts)"><i class="ti ti-chart-dots" style="font-size:28px;display:block;margin-bottom:8px"></i>No open opportunities<br><button class="btn bp bsm" style="margin-top:10px" onclick="openOppCreate()"><i class="ti ti-plus"></i>New Opportunity</button></div>`}
+    <button class="btn bs bsm" style="margin-top:12px" onclick="openOppCreate()"><i class="ti ti-plus"></i>New opportunity</button>
+  </div>
+  <div class="dp" id="dp-timeline">
+    ${activities.slice(0,5).map(v=>{
+      const icons={EMAIL:'ti-mail',CALL:'ti-phone',MEETING:'ti-calendar-event',NOTE:'ti-notes',TASK:'ti-checkbox'};
+      const bgc={EMAIL:'#0969da',CALL:'#1a7f37',MEETING:'#8250df',NOTE:'#9a6700',TASK:'#bc4c00'};
+      return`<div class="tli"><div class="tlic" style="background:${bgc[v.type]||'#888'}20;color:${bgc[v.type]||'#888'}"><i class="ti ${icons[v.type]||'ti-activity'}"></i></div><div class="tlb"><div class="tlh"><span class="tltt">${v.subject}</span><span class="tltm">${v.date}</span></div><div class="tld">${v.related} · ${v.duration!=='—'?v.duration:''} ${v.owner}</div></div></div>`;
+    }).join('')}
+    <button class="btn bs bsm" onclick="goTab('activity')"><i class="ti ti-list"></i>View all activities</button>
+  </div>
+  <div class="dp" id="dp-orgchart">
+    <div style="background:var(--bg);border-radius:8px;padding:16px">
+      <div style="font-size:12px;color:var(--ts);margin-bottom:14px">Stakeholder map for ${a.name}</div>
+      <div class="orgchart">
+        <div class="orgnode ceo" style="font-weight:600">${accts[1]?accts[1].first+' '+accts[1].last:'CEO / Decision Maker'}<div style="font-size:10px;color:var(--blt);margin-top:2px">${accts[1]?accts[1].title:'C-Suite'}</div></div>
+        <div class="orgcon" style="height:18px"></div>
+        <div class="orglevel">
+          ${accts.slice(0,3).map((c,i)=>`<div class="orgnode">${c.first} ${c.last}<div style="font-size:10px;color:var(--ts);margin-top:2px">${c.title}</div></div>${i<accts.length-2?'<div style="width:20px;height:1px;background:var(--bdr);margin-top:20px"></div>':''}`).join('')}
+          ${accts.length<2?'<div class="orgnode" style="color:var(--ts);font-style:italic">+ Add contact</div>':''}
+        </div>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid var(--bdr);padding-top:12px">
+        <div style="font-size:12px;font-weight:600;color:var(--tm);margin-bottom:8px">RELATIONSHIPS</div>
+        <div class="rel-row"><span style="min-width:100px;color:var(--ts)">Reports to</span><span style="color:var(--tx)">${accts[0]?accts[0].first+' → '+accts[1]?.first:'Set up relationships'}</span></div>
+        <div class="rel-row"><span style="min-width:100px;color:var(--ts)">Champion</span><span style="color:var(--tx)">${accts[0]?accts[0].first+' '+accts[0].last:'Not identified'}</span></div>
+        <div class="rel-row"><span style="min-width:100px;color:var(--ts)">Economic buyer</span><span style="color:var(--tx)">${accts[1]?accts[1].first+' '+accts[1].last:'Not identified'}</span></div>
+      </div>
+    </div>
+  </div>`;
+  const panels=document.querySelectorAll('.dp');
+  panels.forEach(p=>p.classList.remove('on'));
+  document.getElementById('dp-ov').classList.add('on');
+}
+function swDT(el,tab){document.querySelectorAll('.dta').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.dp').forEach(p=>p.classList.remove('on'));el.classList.add('on');const dp=document.getElementById('dp-'+tab);if(dp)dp.classList.add('on')}
+
+function openContactDrawer(cid,aid){
+  const a=accounts.find(x=>x.id===aid);
+  const cs=contacts[aid]||[];
+  const c=cs.find(x=>x.id===cid);if(!c)return;
+  const cc=avC(c.first);
+  document.getElementById('drwTitle').textContent=c.first+' '+c.last;
+  document.getElementById('drwBody').innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+    <div style="width:48px;height:48px;border-radius:50%;background:${cc}20;color:${cc};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">${c.first[0]}${c.last[0]}</div>
+    <div><div style="font-size:15px;font-weight:600">${c.first} ${c.last}</div><div style="font-size:12px;color:var(--ts)">${c.title} · ${a?a.name:''}</div></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:16px">
+    <span class="bdg b-new">${c.seniority}</span>
+    <span class="bdg b-part">${c.role}</span>
+  </div>
+  <div class="ig" style="grid-template-columns:1fr;gap:8px">
+    <div class="ic"><div class="icl">Email</div><div class="icv" style="color:var(--bl)">${c.email}</div></div>
+    <div class="ic"><div class="icl">Department</div><div class="icv">${c.dept}</div></div>
+    <div class="ic"><div class="icl">Last activity</div><div class="icv">${c.lastAct}</div></div>
+    <div class="ic"><div class="icl">Engagement score</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="hbar" style="flex:1"><div class="hfill" style="width:${c.engScore}%;background:${scoreColor(c.engScore)}"></div></div><span style="font-size:13px;font-weight:600;color:${scoreColor(c.engScore)}">${c.engScore}/100</span></div>
+    </div>
+  </div>
+  <hr style="border:none;border-top:1px solid var(--bdr);margin:14px 0">
+  <div style="font-size:12px;font-weight:600;color:var(--tm);margin-bottom:10px">RECENT ACTIVITIES</div>
+  ${activities.slice(0,3).map(v=>{const ic={EMAIL:'ti-mail',CALL:'ti-phone',MEETING:'ti-calendar-event',NOTE:'ti-notes',TASK:'ti-checkbox'};const bc={EMAIL:'#0969da',CALL:'#1a7f37',MEETING:'#8250df',NOTE:'#9a6700',TASK:'#bc4c00'};return`<div class="tli"><div class="tlic" style="background:${bc[v.type]}20;color:${bc[v.type]}"><i class="ti ${ic[v.type]}"></i></div><div class="tlb"><div class="tlh"><span class="tltt" style="font-size:12px">${v.subject}</span><span class="tltm">${v.date}</span></div></div></div>`}).join('')}
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-phone"></i>Log Call</button>
+    <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-mail"></i>Send Email</button>
+  </div>`;
+  document.getElementById('drawerOv').classList.add('on');
+}
+
+function openOppDrawer(id){
+  const o=opps.find(x=>x.id===id);if(!o)return;
+  document.getElementById('drwTitle').textContent=o.name;
+  document.getElementById('drwBody').innerHTML=`
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+    <span class="bdg" style="background:${stageColors[o.stageIdx]};color:${stageTxtColors[o.stageIdx]}">${o.stage}</span>
+    <span class="bdg b-new">${o.fc}</span>
+    <span style="margin-left:auto;font-size:18px;font-weight:700">${fmt(o.amount)}</span>
+  </div>
+  <div class="ig" style="grid-template-columns:1fr;gap:8px">
+    <div class="ic"><div class="icl">Account</div><div class="icv">${o.account}</div></div>
+    <div class="ic"><div class="icl">Close date</div><div class="icv">${o.close}</div></div>
+    <div class="ic"><div class="icl">Win probability</div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="hbar" style="flex:1"><div class="hfill" style="width:${o.prob}%;background:${scoreColor(o.prob)}"></div></div><span style="font-size:13px;font-weight:600;color:${scoreColor(o.prob)}">${o.prob}%</span></div></div>
+    <div class="ic"><div class="icl">Deal health</div><div style="display:flex;align-items:center;gap:8px;margin-top:4px"><div class="hbar" style="flex:1"><div class="hfill" style="width:${o.health}%;background:${scoreColor(o.health)}"></div></div><span style="font-size:13px;font-weight:600;color:${scoreColor(o.health)}">${o.health}/100</span></div></div>
+    <div class="ic"><div class="icl">Owner</div><div class="icv">${o.owner}</div></div>
+  </div>
+  <div style="margin-top:14px;display:flex;gap:8px">
+    <button class="btn bp bsm" onclick="showToast('Stage advanced');closeDrawer()"><i class="ti ti-arrow-right"></i>Advance Stage</button>
+    <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-plus"></i>Log Activity</button>
+  </div>`;
+  document.getElementById('drawerOv').classList.add('on');
+}
+
+function renderKanban(){
+  const board=document.getElementById('kanbanBoard');
+  const cols=stages.slice(0,5).map((s,si)=>{
+    const deals=opps.filter(o=>o.stageIdx===si);
+    const total=deals.reduce((a,o)=>a+o.amount,0);
+    return`<div class="kcol"><div class="kch" style="border-top:3px solid ${stageTxtColors[si]}"><div class="kct">${s}</div><span class="bdg" style="background:${stageColors[si]};color:${stageTxtColors[si]}">${deals.length}</span><span class="kca">${fmt(total)}</span></div>
+    <div class="kcards">${deals.map(o=>`<div class="kcard" onclick="openOppDrawer('${o.id}')">
+      <div class="kcname">${o.name}</div>
+      <div class="kcco">${o.account}</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="bdg b-new" style="font-size:10px">${o.fc}</span>
+        <span style="font-size:10px;color:var(--ts)">Close: ${o.close}</span>
+      </div>
+      <div class="kcmt"><span class="kcamt">${fmt(o.amount)}</span><span class="kcclose">${o.prob}% win</span>
+        <div class="av" style="width:20px;height:20px;background:${avC(o.owner)}20;color:${avC(o.owner)};font-size:9px;margin-left:4px">${o.owner}</div>
+      </div>
+      <div class="prob" style="background:${stageColors[si]};opacity:.6"><div style="height:100%;border-radius:2px;width:${o.prob}%;background:${stageTxtColors[si]}"></div></div>
+    </div>`).join('')}</div></div>`;
+  });
+  board.innerHTML=cols.join('');
+}
+
+function renderForecast(){
+  const cats=[{k:'COMMIT',l:'Commit',c:'var(--gn)',bg:'var(--gnl)'},{k:'BEST_CASE',l:'Best case',c:'var(--bl)',bg:'var(--bll)'},{k:'PIPELINE',l:'Pipeline',c:'var(--am)',bg:'var(--aml)'}];
+  const max=Math.max(...cats.map(cat=>opps.filter(o=>o.fc===cat.k).reduce((a,o)=>a+o.amount,0)));
+  document.getElementById('forecastRows').innerHTML=cats.map(cat=>{
+    const deals=opps.filter(o=>o.fc===cat.k);const total=deals.reduce((a,o)=>a+o.amount,0);const weighted=deals.reduce((a,o)=>a+o.amount*o.prob/100,0);
+    const pct=max>0?Math.round(total/max*100):0;
+    return`<div class="fcard" onclick="openOppDrawer('${deals[0]?.id||''}')">
+      <div class="fcat"><div class="fcatl">${cat.l}</div><div><span class="bdg" style="background:${cat.bg};color:${cat.c}">${deals.length} deals</span></div><div class="fcatn" style="color:${cat.c}">${fmt(total)}</div></div>
+      <div class="fbar"><div class="fbfill" style="width:${pct}%;background:${cat.c}"></div></div>
+      <div class="fmeta">Weighted: ${fmt(Math.round(weighted))} · Avg close probability: ${deals.length?Math.round(deals.reduce((a,o)=>a+o.prob,0)/deals.length):0}%</div>
+    </div>`;
+  }).join('');
+}
+
+function renderOppList(){
+  document.getElementById('oppListTbody').innerHTML=opps.map((o,i)=>{
+    const av=o.owner;const avc=avC(av);
+    return`<tr onclick="openOppDrawer('${o.id}')">
+      <td style="font-weight:500">${o.name}</td>
+      <td style="font-size:12px">${o.account}</td>
+      <td><span class="bdg" style="background:${stageColors[o.stageIdx]};color:${stageTxtColors[o.stageIdx]};font-size:10px">${o.stage}</span></td>
+      <td style="font-weight:600">${fmt(o.amount)}</td>
+      <td style="font-size:12px">${o.close}</td>
+      <td><div style="display:flex;align-items:center;gap:5px"><div class="av" style="width:20px;height:20px;background:${avc}20;color:${avc};font-size:9px">${av}</div><span style="font-size:12px">${av}</span></div></td>
+      <td><div style="display:flex;align-items:center;gap:4px"><div class="hbar" style="width:36px"><div class="hfill" style="width:${o.health}%;background:${scoreColor(o.health)}"></div></div><span style="font-size:11px;color:${scoreColor(o.health)}">${o.health}</span></div></td>
+    </tr>`;
+  }).join('');
+}
+
+function setOppView(v){
+  document.getElementById('opp-kanban').style.display=v==='kanban'?'flex':'none';
+  document.getElementById('opp-forecast').style.display=v==='forecast'?'flex':'none';
+  document.getElementById('opp-list').style.display=v==='list'?'flex':'none';
+  ['vKan','vForecast','vList'].forEach(id=>document.getElementById(id).classList.remove('bp'));
+  ['vKan','vForecast','vList'].forEach(id=>document.getElementById(id).classList.add('bs'));
+  const map={kanban:'vKan',forecast:'vForecast',list:'vList'};
+  document.getElementById(map[v]).classList.remove('bs');document.getElementById(map[v]).classList.add('bp');
+}
+
+function renderActivities(data){
+  const icons={EMAIL:'ti-mail',CALL:'ti-phone',MEETING:'ti-calendar-event',NOTE:'ti-notes',TASK:'ti-checkbox'};
+  const bgc={EMAIL:'#0969da',CALL:'#1a7f37',MEETING:'#8250df',NOTE:'#9a6700',TASK:'#bc4c00'};
+  const stClass={DONE:'b-done',PENDING:'b-pend',OVERDUE:'b-over'};
+  document.getElementById('actTbody').innerHTML=data.map(v=>{
+    const av=v.owner;const avc=avC(av);
+    return`<tr onclick="openActDrawer('${v.id}')">
+      <td><span class="bdg" style="background:${bgc[v.type]}20;color:${bgc[v.type]}"><i class="ti ${icons[v.type]||'ti-activity'}" style="font-size:12px"></i> ${v.type}</span></td>
+      <td style="font-weight:500;font-size:12px">${v.subject}</td>
+      <td style="font-size:12px;color:var(--ts)">${v.related}</td>
+      <td style="font-size:12px">${v.date}</td>
+      <td style="font-size:12px;color:var(--ts)">${v.duration}</td>
+      <td><div style="display:flex;align-items:center;gap:5px"><div class="av" style="width:20px;height:20px;background:${avc}20;color:${avc};font-size:9px">${av}</div><span style="font-size:12px">${av}</span></div></td>
+      <td><span class="bdg ${stClass[v.status]||'b-new'}">${v.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function filterActs(type,el){
+  document.querySelectorAll('.fc').forEach(f=>f.classList.remove('on'));el.classList.add('on');
+  renderActivities(type?activities.filter(a=>a.type===type):activities);
+}
+
+function openActDrawer(id){
+  const v=activities.find(x=>x.id===id);if(!v)return;
+  const icons={EMAIL:'ti-mail',CALL:'ti-phone',MEETING:'ti-calendar-event',NOTE:'ti-notes',TASK:'ti-checkbox'};
+  const bgc={EMAIL:'#0969da',CALL:'#1a7f37',MEETING:'#8250df',NOTE:'#9a6700',TASK:'#bc4c00'};
+  document.getElementById('drwTitle').textContent=v.subject;
+  document.getElementById('drwBody').innerHTML=`
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+    <div style="width:40px;height:40px;border-radius:50%;background:${bgc[v.type]}20;color:${bgc[v.type]};display:flex;align-items:center;justify-content:center;font-size:18px"><i class="ti ${icons[v.type]}"></i></div>
+    <div><div style="font-size:15px;font-weight:600">${v.subject}</div><div style="font-size:12px;color:var(--ts)">${v.type} · ${v.date}</div></div>
+  </div>
+  <div class="ig" style="grid-template-columns:1fr;gap:8px">
+    <div class="ic"><div class="icl">Related to</div><div class="icv">${v.related}</div></div>
+    <div class="ic"><div class="icl">Duration</div><div class="icv">${v.duration}</div></div>
+    <div class="ic"><div class="icl">Owner</div><div class="icv">${v.owner}</div></div>
+    <div class="ic"><div class="icl">Status</div><div class="icv">${v.status}${v.sentiment&&v.sentiment!=='—'?' · Sentiment: '+v.sentiment:''}</div></div>
+  </div>
+  ${v.type==='CALL'?`<div style="margin-top:14px;background:var(--bg);border-radius:6px;padding:12px"><div style="font-size:12px;font-weight:600;color:var(--tm);margin-bottom:6px">AI CALL SUMMARY</div><div style="font-size:12px;color:var(--ts)">Discussed infrastructure pain points around scaling Kubernetes clusters. Customer confirmed Q3 budget. Requested detailed pricing proposal by Friday. Next step: schedule technical demo with engineering team.</div><div style="margin-top:8px;display:flex;gap:6px"><span class="bdg b-new">Budget confirmed</span><span class="bdg b-done">Demo requested</span><span class="bdg b-part">Q3 timeline</span></div></div>`:''}
+  <div style="display:flex;gap:8px;margin-top:14px">
+    <button class="btn bs bsm" onclick="openActCreate()"><i class="ti ti-edit"></i>Edit</button>
+    <button class="btn bs bsm" onclick="showToast('Follow-up task created');closeDrawer()"><i class="ti ti-plus"></i>Follow-up Task</button>
+    ${v.status==='PENDING'||v.status==='OVERDUE'?`<button class="btn bp bsm" onclick="showToast('Task completed!');closeDrawer()"><i class="ti ti-check"></i>Complete</button>`:''}
+  </div>`;
+  document.getElementById('drawerOv').classList.add('on');
+}
+
+function selActType(t,btn){
+  document.querySelectorAll('[id^="at-"]').forEach(b=>{b.classList.remove('bp');b.classList.add('bs')});
+  btn.classList.remove('bs');btn.classList.add('bp');
+  document.getElementById('actDurField').style.display=t==='call'||t==='meeting'?'block':'none';
+  document.getElementById('actDueField').style.display=t==='task'?'block':'none';
+}
+
+renderAccounts(accounts);
+renderKanban();
+renderForecast();
+renderOppList();
+renderActivities(activities);
+goTab('accounts');
+</script>

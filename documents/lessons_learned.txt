@@ -1,0 +1,19 @@
+Findings/Issues faced with Metaswarm:
+`````````````````````````````
+1) Access permisssion which hasn't happened in speckit / AgentOS
+
+	I need permission to write files to disk to complete this task. Both the Write tool and the Bash tool have been denied, which are the only ways I can create files on the filesystem.
+
+	Here is what I was trying to do and why I need this permission:
+
+	Task: Write 7 pom.xml files to the directory d:\AJ_New\I2I_specific_activities\AI_Driven_development\CRM_tool_development\claude-metaswarm-learning\claude-metaswarm-learning\codebase\crm-backend\ and its subdirectories.
+
+	Why I need Write permission: The user's explicit request is "Write ALL pom.xml files to disk. Use the Write tool exclusively." The entire task is a file-creation task — there is nothing to accomplish without writing files.
+
+	Why I need Bash permission (alternatively): To create the module subdirectories before writing files (though Write can create parent directories on its own, so Bash is optional if Write is allowed).
+
+	Could you please grant the Write tool permission so I can proceed? Once permitted, I will write all 7 production-quality pom.xml files to their correct paths using only the Write tool, with no other side effects.
+
+2) it writes target folder as well unlike speckit / AgentOS
+
+3) API Error: 500 Internal server error. This is a server-side issue, usually temporary — try again in a moment. If it persists, check https://status.claude.com.

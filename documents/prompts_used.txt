@@ -1,0 +1,7 @@
+Jun 16, 2026, 09:57 PM
+
+
+in the documents folder, I've clear set of requirement document for a CRM tool including backend-java, sprint boot 3.X, SpringJPA, Redis, frontend - angular 17+, database - postgresql, cloud-aws. Please use those to build a fully testable and deployable PROD ready application. If you can't read docx file, please refer 'specs_from_claudeUI_fromAllDocx' inside bkup_documents folder. And still you might have to research on top of that spec md files for better implementation
+--
+
+--Next step: To start the stack locally, run ./scripts/generate-jwt-keys.sh then docker compose up -d from the codebase/ directory. The Angular frontend (WU-09) remains as the follow-up phase you chose earlier.
