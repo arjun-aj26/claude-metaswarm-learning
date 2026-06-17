@@ -1,6 +1,65 @@
-# metaswarm
+# Enterprise CRM — AI-Driven Development Showcase
 
-A self-improving multi-agent orchestration framework for [Claude Code](https://docs.anthropic.com/en/docs/claude-code), Gemini CLI, and Codex CLI. Coordinate 18 specialized AI agents and 13 orchestration skills through a complete software development lifecycle, from issue to merged PR, with recursive orchestration, parallel review gates, and a git-native knowledge base.
+A production-grade, multi-tenant **Enterprise CRM** built end-to-end using [metaswarm](https://github.com/dsifry/metaswarm) — a multi-agent AI orchestration framework for Claude Code. This repository demonstrates how an entire SaaS application can be designed, implemented, reviewed, and shipped autonomously by a swarm of specialized AI agents following a rigorous 9-phase software development lifecycle.
+
+---
+
+## The Application: Enterprise CRM
+
+### What It Does
+
+A full-featured Customer Relationship Management platform covering the complete B2B sales pipeline:
+
+| Module | Features |
+|--------|---------|
+| **Leads** | Capture, score, and qualify inbound leads. Track status through NEW → CONTACTED → WORKING → QUALIFIED → CONVERTED. |
+| **Accounts** | Manage company accounts with industry, revenue, employee count, and health scoring. Full account hierarchy support. |
+| **Contacts** | Link contacts to accounts. Track email, phone, title, department, and communication preferences. |
+| **Opportunities** | Pipeline-based deal tracking with customizable stages and probability. Kanban board view with drag-and-drop. |
+| **Activities** | Log calls, emails, meetings, demos, and tasks. Attach files. Link to any CRM entity. |
+| **Dashboard** | Real-time KPI cards: total leads, pipeline value, open opportunities, activity volume. |
+
+### Who It's For
+
+Built for **B2B sales teams** at small-to-medium enterprises who need:
+- A self-hosted or private-cloud CRM (no vendor lock-in)
+- Multi-tenant architecture (multiple companies on one installation)
+- Full audit trail and data ownership
+- API-first design for integration with existing tools
+
+### Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Angular 17 (standalone components, Signals, Angular Material) |
+| Backend | Spring Boot 3.2, Java 21 (virtual threads), multi-module Maven |
+| Database | PostgreSQL 15 with per-tenant schema isolation (Flyway migrations) |
+| Cache / Sessions | Redis 7 |
+| Auth | JWT RS256 with access/refresh token flow, multi-tenant slug routing |
+| Observability | Prometheus metrics + Grafana dashboards |
+| Containerisation | Docker + Docker Compose |
+
+### Running Locally
+
+See [codebase/README.md](codebase/README.md) for the full local development guide including:
+- One-command Docker Compose stack
+- Hot-reload dev mode (backend + frontend separately)
+- JWT key generation
+- Test commands
+
+Quick start:
+
+```bash
+cd codebase/crm-backend && bash scripts/generate-jwt-keys.sh
+cd .. && docker compose up -d
+# Frontend → http://localhost  |  API → http://localhost:8080  |  Swagger → http://localhost:8080/swagger-ui
+```
+
+---
+
+## How It Was Built: metaswarm AI Orchestration
+
+This entire application was built autonomously using the **metaswarm** framework — a self-improving multi-agent orchestration system for Claude Code.
 
 ## What Is This?
 
@@ -229,3 +288,34 @@ metaswarm stands on the shoulders of two key projects:
 - **[Superpowers](https://github.com/obra/superpowers)** by [Jesse Vincent](https://github.com/obra) and contributors — The agentic skills framework and software development methodology that provides foundational skills metaswarm builds on, including brainstorming, test-driven development, systematic debugging, and plan writing. Superpowers demonstrated that disciplined agent workflows aren't overhead — they're what make autonomous development reliable.
 
 metaswarm was created by [Dave Sifry](https://linkedin.com/in/dsifry), founder of Technorati, Linuxcare, and Warmstart, and former tech executive at Lyft and Reddit. Extracted from a production multi-tenant SaaS codebase where it has been writing production-level code with 100% test coverage, TDD, and spec-driven development across hundreds of autonomous PRs.
+
+---
+
+## About This Project — Built with metaswarm at ideas2it
+
+This CRM application was built as part of an **AI-Driven Development** learning initiative at [ideas2it](https://www.ideas2it.com), exploring how metaswarm's multi-agent orchestration can accelerate enterprise software delivery.
+
+### What Was Demonstrated
+
+- **9 Work Units** decomposed from a full BRD + backend design spec, each with its own Definition of Done, file scope, and adversarial review
+- **Zero hand-written boilerplate** — all Spring Boot modules, Angular components, interceptors, guards, and unit tests were produced by AI agents following TDD
+- **18 facts captured** in `.beads/knowledge/` after the session — field names, enum values, API shapes, architectural decisions — available for every future agent to prime from
+- **Adversarial code review** caught 5 real bugs before commit: missing form guards, duplicate object keys, pagination count truncation, and unsafe string replacement
+- **Full observability stack** (Prometheus + Grafana) included from the start, not bolted on later
+
+### Development Stats
+
+| Metric | Value |
+|--------|-------|
+| Work units completed | 9 (WU-01 → WU-09) |
+| Files created | 60+ |
+| Test spec files | 12 |
+| Knowledge base facts | 18 |
+| Bugs caught by adversarial review | 5 |
+| Human interventions needed | ~3 (direction/scope decisions) |
+
+### Learn More
+
+- **metaswarm framework**: [github.com/dsifry/metaswarm](https://github.com/dsifry/metaswarm)
+- **ideas2it**: [ideas2it.com](https://www.ideas2it.com)
+- **Running the CRM locally**: [codebase/README.md](codebase/README.md)
