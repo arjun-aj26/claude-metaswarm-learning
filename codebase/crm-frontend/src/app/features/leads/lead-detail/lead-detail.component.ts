@@ -46,7 +46,7 @@ import { Activity }                           from '../../../core/models/activit
             <dd>{{ lead()!.phone ?? '—' }}</dd>
 
             <dt>Company</dt>
-            <dd>{{ lead()!.company ?? '—' }}</dd>
+            <dd>{{ lead()!.companyName ?? '—' }}</dd>
 
             <dt>Title</dt>
             <dd>{{ lead()!.title ?? '—' }}</dd>
@@ -56,15 +56,12 @@ import { Activity }                           from '../../../core/models/activit
 
             <dt>Lead Score</dt>
             <dd>
-              @if (lead()!.leadScore != null) {
-                <span class="score-pill score-pill--{{ scoreClass(lead()!.leadScore!) }}">
-                  {{ lead()!.leadScore }}
+              @if (lead()!.score != null) {
+                <span class="score-pill score-pill--{{ scoreClass(lead()!.score!) }}">
+                  {{ lead()!.score }}
                 </span>
               } @else { — }
             </dd>
-
-            <dt>Source</dt>
-            <dd>{{ lead()!.source ?? '—' }}</dd>
 
             <dt>Created</dt>
             <dd>{{ lead()!.createdAt | date:'medium' }}</dd>
@@ -73,10 +70,10 @@ import { Activity }                           from '../../../core/models/activit
 
         <!-- Notes + Activities -->
         <div class="detail-right">
-          @if (lead()!.notes) {
+          @if (lead()!.description) {
             <section class="crm-card">
               <h3 class="card-section-title">Notes</h3>
-              <p class="notes-text">{{ lead()!.notes }}</p>
+              <p class="notes-text">{{ lead()!.description }}</p>
             </section>
           }
 

@@ -24,6 +24,7 @@ export interface Account {
   healthScore?:    number;
   tags?:           string[];
   customFields?:   Record<string, unknown>;
+  description?:    string;
   createdAt:       string;
   updatedAt:       string;
   createdBy?:      string;

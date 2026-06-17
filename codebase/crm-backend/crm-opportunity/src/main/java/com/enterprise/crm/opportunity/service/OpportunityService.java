@@ -130,7 +130,7 @@ public class OpportunityService {
     @Transactional
     public PipelineResponse createPipeline(PipelineRequest request) {
         if (pipelineRepository.existsByNameAndDeletedFalse(request.getName())) {
-            throw new CrmDuplicateException(ErrorCodes.COMMON_DUPLICATE, "Pipeline", request.getName());
+            throw new CrmDuplicateException("Pipeline", "name", request.getName());
         }
         Pipeline pipeline = new Pipeline();
         pipeline.setName(request.getName());

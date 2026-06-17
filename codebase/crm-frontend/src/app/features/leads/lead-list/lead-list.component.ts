@@ -61,11 +61,11 @@ import { ConfirmDialogComponent }            from '../../../shared/components/co
                   <a [routerLink]="['/leads', lead.id]">{{ lead.firstName }} {{ lead.lastName }}</a>
                 </td>
                 <td>{{ lead.email }}</td>
-                <td>{{ lead.company ?? '—' }}</td>
+                <td>{{ lead.companyName ?? '—' }}</td>
                 <td><app-status-badge [status]="lead.status" /></td>
                 <td>
-                  @if (lead.leadScore != null) {
-                    <span class="score-pill score-pill--{{ scoreClass(lead.leadScore) }}">{{ lead.leadScore }}</span>
+                  @if (lead.score != null) {
+                    <span class="score-pill score-pill--{{ scoreClass(lead.score) }}">{{ lead.score }}</span>
                   } @else { — }
                 </td>
                 <td>{{ lead.createdAt | relativeTime }}</td>
@@ -122,7 +122,7 @@ export class LeadListComponent implements OnInit {
   search     = '';
   statusFilter: LeadStatus | '' = '';
 
-  statuses: LeadStatus[] = ['NEW', 'CONTACTED', 'QUALIFIED', 'UNQUALIFIED', 'CONVERTED', 'NURTURING'];
+  statuses: LeadStatus[] = ['NEW', 'CONTACTED', 'WORKING', 'QUALIFIED', 'UNQUALIFIED', 'CONVERTED', 'RECYCLED'];
 
   ngOnInit(): void { this.reload(); }
 
@@ -136,7 +136,7 @@ export class LeadListComponent implements OnInit {
       next: r => {
         this.leads.set(r.data);
         const pg = r.meta?.pagination;
-        this.totalPages.set(pg ? Math.ceil(pg.totalItems / pg.pageSize) : 1);
+        this.totalPages.set(pg?.totalPages ?? 1);
         this.loading.set(false);
       },
       error: () => this.loading.set(false),

@@ -32,7 +32,7 @@ import { ConfirmDialogComponent }            from '../../../shared/components/co
           <thead>
             <tr>
               <th>Name</th>
-              <th>Industry</th>
+              <th>Type</th>
               <th>Website</th>
               <th>Employees</th>
               <th>Created</th>
@@ -43,13 +43,13 @@ import { ConfirmDialogComponent }            from '../../../shared/components/co
             @for (acc of accounts(); track acc.id) {
               <tr>
                 <td><a [routerLink]="['/accounts', acc.id]">{{ acc.name }}</a></td>
-                <td>{{ acc.industry ?? '—' }}</td>
+                <td>{{ acc.accountType ?? '—' }}</td>
                 <td>
                   @if (acc.website) {
                     <a [href]="acc.website" target="_blank" rel="noopener">{{ acc.website }}</a>
                   } @else { — }
                 </td>
-                <td>{{ acc.numberOfEmployees ?? '—' }}</td>
+                <td>{{ acc.employeeCount ?? '—' }}</td>
                 <td>{{ acc.createdAt | relativeTime }}</td>
                 <td class="actions-cell">
                   <button class="btn btn--ghost btn--icon" (click)="openEdit(acc)">
@@ -101,8 +101,7 @@ export class AccountListComponent implements OnInit {
     this.svc.list({ page: this.page(), pageSize: 20 }).subscribe({
       next: r => {
         this.accounts.set(r.data);
-        const pg = r.meta?.pagination;
-        this.hasMore.set(pg ? pg.totalItems > pg.pageSize * pg.page : false);
+        this.hasMore.set(r.meta?.pagination?.hasNext ?? false);
         this.loading.set(false);
       },
       error: () => this.loading.set(false),

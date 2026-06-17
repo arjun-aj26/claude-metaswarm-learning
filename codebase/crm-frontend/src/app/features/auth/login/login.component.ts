@@ -28,6 +28,13 @@ import { AuthService }               from '../../../core/auth/auth.service';
           </div>
 
           <div class="field">
+            <label for="tenantSlug">Tenant</label>
+            <input id="tenantSlug" type="text" name="tenantSlug"
+                   [(ngModel)]="tenantSlug" required
+                   placeholder="your-company" />
+          </div>
+
+          <div class="field">
             <label for="password">Password</label>
             <input id="password" type="password" name="password"
                    [(ngModel)]="password" required autocomplete="current-password"
@@ -100,12 +107,14 @@ export class LoginComponent {
   loading  = signal(false);
   error    = signal('');
 
+  tenantSlug = '';
+
   submit(): void {
-    if (!this.email || !this.password) return;
+    if (!this.email || !this.password || !this.tenantSlug) return;
     this.loading.set(true);
     this.error.set('');
 
-    this.auth.login(this.email, this.password).subscribe({
+    this.auth.login({ email: this.email, password: this.password, tenantSlug: this.tenantSlug }).subscribe({
       next: () => this.router.navigate(['/']),
       error: (err: { error?: { message?: string } }) => {
         this.loading.set(false);

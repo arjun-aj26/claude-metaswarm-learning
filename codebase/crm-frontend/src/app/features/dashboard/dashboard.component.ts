@@ -1,5 +1,5 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
-import { CurrencyPipe, DecimalPipe }         from '@angular/common';
+import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink }                        from '@angular/router';
 import { LeadService }                       from '../../core/services/lead.service';
 import { OpportunityService }               from '../../core/services/opportunity.service';
@@ -11,7 +11,7 @@ import { Activity }                          from '../../core/models/activity.mo
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CurrencyPipe, DecimalPipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, DecimalPipe, RouterLink],
   template: `
     <div class="dashboard">
       <h2 class="page-title">Dashboard</h2>
@@ -85,11 +85,11 @@ import { Activity }                          from '../../core/models/activity.mo
                 @for (lead of recentLeads(); track lead.id) {
                   <tr [routerLink]="['/leads', lead.id]" style="cursor:pointer">
                     <td>{{ lead.firstName }} {{ lead.lastName }}</td>
-                    <td>{{ lead.company ?? '—' }}</td>
+                    <td>{{ lead.companyName ?? '—' }}</td>
                     <td><span class="badge badge--{{ statusClass(lead.status) }}">{{ lead.status }}</span></td>
                     <td>
-                      @if (lead.leadScore != null) {
-                        <span class="score-pill score-pill--{{ scoreClass(lead.leadScore) }}">{{ lead.leadScore }}</span>
+                      @if (lead.score != null) {
+                        <span class="score-pill score-pill--{{ scoreClass(lead.score) }}">{{ lead.score }}</span>
                       } @else { — }
                     </td>
                   </tr>
@@ -173,25 +173,25 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.leadSvc.list({ page: 1, pageSize: 5 }).subscribe(r => {
       this.recentLeads.set(r.data);
-      this.totalLeads.set(r.meta?.pagination?.totalItems ?? r.data.length);
+      this.totalLeads.set(r.meta?.pagination?.totalElements ?? r.data.length);
     });
 
     this.oppSvc.list({ page: 1, pageSize: 100 }).subscribe(r => {
       const opps = r.data as Opportunity[];
-      this.openOpportunities.set(opps.length);
+      this.openOpportunities.set(r.meta?.pagination?.totalElements ?? opps.length);
       this.pipelineValue.set(opps.reduce((s, o) => s + (o.amount ?? 0), 0));
     });
 
     this.actSvc.list({ page: 1, pageSize: 5 }).subscribe(r => {
       this.recentActivities.set(r.data);
-      this.activitiesThisWeek.set(r.meta?.pagination?.totalItems ?? r.data.length);
+      this.activitiesThisWeek.set(r.meta?.pagination?.totalElements ?? 0);
     });
   }
 
   statusClass(status: string): string {
     const map: Record<string, string> = {
-      NEW: 'blue', CONTACTED: 'amber', QUALIFIED: 'green',
-      UNQUALIFIED: 'red', CONVERTED: 'purple', NURTURING: 'orange',
+      NEW: 'blue', CONTACTED: 'amber', WORKING: 'orange',
+      QUALIFIED: 'green', UNQUALIFIED: 'red', CONVERTED: 'purple', RECYCLED: 'default',
     };
     return map[status] ?? 'default';
   }

@@ -24,8 +24,8 @@ import { Lead, LeadRequest, LeadRating } from '../../../core/models/lead.models'
         </div>
 
         <div class="field">
-          <label>Email *</label>
-          <input name="email" type="email" [(ngModel)]="req.email" required />
+          <label>Email</label>
+          <input name="email" type="email" [(ngModel)]="req.email" />
         </div>
 
         <div class="form-row">
@@ -35,7 +35,7 @@ import { Lead, LeadRequest, LeadRating } from '../../../core/models/lead.models'
           </div>
           <div class="field">
             <label>Company</label>
-            <input name="company" [(ngModel)]="req.company" />
+            <input name="companyName" [(ngModel)]="req.companyName" />
           </div>
         </div>
 
@@ -54,8 +54,8 @@ import { Lead, LeadRequest, LeadRating } from '../../../core/models/lead.models'
         </div>
 
         <div class="field">
-          <label>Notes</label>
-          <textarea name="notes" [(ngModel)]="req.notes" rows="3"></textarea>
+          <label>Description</label>
+          <textarea name="description" [(ngModel)]="req.description" rows="3"></textarea>
         </div>
 
         @if (error()) {
@@ -109,8 +109,7 @@ export class LeadFormDialogComponent implements OnInit {
   ratings: LeadRating[] = ['HOT', 'WARM', 'COLD'];
 
   req: LeadRequest = {
-    firstName: '', lastName: '', email: '',
-    phone: '', company: '', title: '', notes: '',
+    firstName: '', lastName: '',
   } as LeadRequest;
 
   ngOnInit(): void {
@@ -118,9 +117,14 @@ export class LeadFormDialogComponent implements OnInit {
       this.isEdit = true;
       const d = this.data;
       this.req = {
-        firstName: d.firstName, lastName: d.lastName, email: d.email,
-        phone: d.phone ?? '', company: d.company ?? '', title: d.title ?? '',
-        notes: d.notes ?? '', rating: d.rating,
+        firstName:   d.firstName,
+        lastName:    d.lastName,
+        email:       d.email       ?? '',
+        phone:       d.phone       ?? '',
+        companyName: d.companyName ?? '',
+        title:       d.title       ?? '',
+        description: d.description ?? '',
+        rating:      d.rating,
       };
     }
   }
